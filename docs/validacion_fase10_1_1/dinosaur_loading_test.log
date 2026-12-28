@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: [directorio_temporal]/dinosaur_loading_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+OK    ficha de raptor carga
+OK    escena de dinosaurio carga
+OK    PackedScene de dinosaurio se instancia
+OK    script Dinosaur se resuelve y se aplica
+OK    rig procedural se crea en _ready
+OK    interfaz de configuración de locomoción disponible
+OK    interfaz de actualización de locomoción disponible
+OK    la ficha aplica sus estadísticas
+OK    escena Isla Bruma carga
+OK    escena Isla Bruma se instancia
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 4797 ms
+OK    se crean los 18 dinosaurios de la isla (encontrados: 18)
+OK    se crea el primer raptor de Bruma
+OK    se crea el T. rex
+OK    se crea el ankylosaurus
+Fallos carga dinosaurios: 0

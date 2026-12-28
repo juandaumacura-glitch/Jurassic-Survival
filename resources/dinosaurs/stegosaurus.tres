@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"stegosaurus"
+color = Color(0.38, 0.48, 0.25, 1)
+diet = 1
+attack_style = 2
+territorial = true
+territory_radius = 23.0
+defense_range = 18.0
+body_scale = Vector3(1.40, 1.30, 1.35)
+head_scale = Vector3(0.90, 0.88, 0.86)
+tail_scale = Vector3(1.25, 1.14, 1.40)
+leg_scale = Vector3(1.28, 1.2, 1.3)
+quadruped = true
+crest_style = &"stegosaurus"
+max_health = 280.0
+flee_health = 78.0
+walk_speed = 1.25
+run_speed = 3.65
+turn_speed = 2.35
+bite_damage = 36.0
+bite_range = 3.0
+bite_windup = 0.68
+bite_cooldown = 2.15
+sight_range = 25.0
+half_fov_degrees = 120.0
+hunts_player = false
+timid = false
+eats_meat = false
+hunger_rate = 0.12
+hungry_at = 58.0
+pack = &"stego_group"
+call_range = 22.0
+graze_rate = 5.0
+prey = Array[StringName]([])
+player_hunt_range = 1.0
+
+lost_sight_grace = 1.0
+search_duration = 8.0
+pursuit_budget = 14.0
+hunt_leash = 18.0
+switch_margin = 15.0
+boldness = 0.65
+curiosity = 0.3
+persistence = 0.3
+cooperation = 0.55
+
+defense_notice_range = 6.5
+defense_attack_range = 4.5
+defense_release_range = 9.0
+defense_leash = 5.0
+defense_budget = 9.0
+defense_warning = 1.0

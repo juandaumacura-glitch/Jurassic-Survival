@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"dilophosaurus"
+color = Color(0.30, 0.48, 0.30, 1)
+diet = 0
+attack_style = 0
+body_scale = Vector3(0.82, 0.86, 0.86)
+head_scale = Vector3(0.96, 0.92, 1.08)
+tail_scale = Vector3(0.92, 0.92, 1.05)
+crest_style = &"dilophosaurus"
+max_health = 92.0
+flee_health = 30.0
+walk_speed = 1.8
+run_speed = 5.7
+turn_speed = 5.2
+bite_damage = 15.0
+bite_range = 1.85
+bite_windup = 0.38
+bite_cooldown = 1.25
+sight_range = 19.0
+half_fov_degrees = 78.0
+smell_range = 10.0
+hunts_player = true
+timid = false
+stalks = true
+pounce_distance = 5.5
+pack = &"dilo_pack"
+call_range = 24.0
+eats_meat = true
+hunger_rate = 0.52
+hungry_at = 38.0
+prey = Array[StringName]([&"herbivoro", &"parasaurolophus", &"gallimimus"])
+player_hunt_range = 16.0
+
+lost_sight_grace = 1.5
+search_duration = 12.0
+pursuit_budget = 23.0
+hunt_leash = 28.0
+switch_margin = 14.0
+boldness = 0.5
+curiosity = 0.7
+persistence = 0.45
+cooperation = 0.65
+
+defense_notice_range = 5.0
+defense_attack_range = 3.5
+defense_release_range = 7.5
+defense_leash = 5.0
+defense_budget = 8.0
+defense_warning = 0.9

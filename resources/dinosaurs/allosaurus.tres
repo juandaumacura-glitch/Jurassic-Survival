@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"allosaurus"
+color = Color(0.34, 0.37, 0.25, 1)
+diet = 0
+attack_style = 0
+body_scale = Vector3(1.24, 1.12, 1.28)
+head_scale = Vector3(1.14, 1.08, 1.18)
+tail_scale = Vector3(1.12, 1.08, 1.20)
+max_health = 245.0
+flee_health = 72.0
+walk_speed = 1.9
+run_speed = 5.9
+turn_speed = 3.5
+bite_damage = 38.0
+bite_range = 2.75
+bite_windup = 0.56
+bite_cooldown = 1.6
+sight_range = 24.0
+half_fov_degrees = 82.0
+smell_range = 22.0
+hunts_player = true
+timid = false
+stalks = true
+pounce_distance = 5.8
+pack = &"allosaurus_pair"
+call_range = 32.0
+eats_meat = true
+hunger_rate = 0.48
+hungry_at = 40.0
+prey = Array[StringName]([&"herbivoro", &"parasaurolophus", &"gallimimus"])
+player_hunt_range = 20.0
+
+lost_sight_grace = 2.0
+search_duration = 16.0
+pursuit_budget = 30.0
+hunt_leash = 35.0
+switch_margin = 13.0
+boldness = 0.65
+curiosity = 0.55
+persistence = 0.6
+cooperation = 0.75
+
+defense_notice_range = 7.0
+defense_attack_range = 4.5
+defense_release_range = 10.0
+defense_leash = 7.0
+defense_budget = 10.0
+defense_warning = 1.0

@@ -1,0 +1,5 @@
+# Godot: caché local y resultados generados
+.godot/
+test_reports/
+__pycache__/
+*.pyc

@@ -1,0 +1,24 @@
+Godot 4.8.stable.official.6b1d9928d (Linux headless)
+Importación limpia: OK
+Prueba estática: OK
+Código 0 = superada sin mensajes ERROR/WARNING/FALLO
+script_validation_test: 0
+diagnostics_test: 0
+runtime_smoke_test: 0
+dinosaur_loading_test: 0
+arm_physics_test: 0
+weapons_test: 0
+dinosaur_test: 0
+ai_test: 0
+locomotion_test: 0
+ecology_test: 0
+equipment_test: 0
+injury_test: 0
+island_test: 0
+swimming_test: 0
+species_ai_test: 0
+lab_test: 0
+audit_regression_test: 0
+audit_stress_test: 0
+Regresión extendida (repetida): 0
+Validación de scripts después de ampliar regresión: 66/66

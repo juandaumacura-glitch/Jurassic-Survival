@@ -1,0 +1,2 @@
+OK: pruebas estáticas de Fase 10.2 y fases anteriores superadas.
+NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.

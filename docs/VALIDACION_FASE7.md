@@ -1,0 +1,171 @@
+# Validación de la Fase 7
+
+Motor: Godot 4.8 stable, ejecución headless en Linux con 60 FPS fijos.
+La ejecución gráfica Forward+ en Windows no fue visualmente comprobada.
+
+## Resultados
+
+### runtime_smoke_test: correcta (1 comprobaciones)
+
+~~~text
+OK: prueba de humo de Fase 3 superada: escena, brazo, rayo, agarre, suelta y lanzamiento.
+~~~
+
+### arm_physics_test: correcta (9 comprobaciones)
+
+~~~text
+OK    2 kg: agarrar
+OK    2 kg: sostenido a 0.00 m del punto de sujeción
+OK    10 kg: agarrar
+OK    10 kg: sostenido a 0.00 m del punto de sujeción
+OK    20 kg: agarrar
+OK    20 kg: sostenido a 0.00 m del punto de sujeción
+OK    35 kg: agarrar
+OK    35 kg: sostenido a 0.00 m del punto de sujeción
+OK    objeto atrapado tras una pared: se suelta
+Fallos: 0
+~~~
+
+### weapons_test: correcta (20 comprobaciones)
+
+~~~text
+OK    armas apoyadas en la mesa
+OK    agarrar el rifle desde la mesa
+OK    agarrar el rifle
+OK    cañón orientado al frente (5.4 grados)
+OK    HUD: Rifle: 12 balas
+OK    cadencia: dos clics seguidos gastan una bala
+OK    disparo daña el blanco (vida 60)
+OK    disparo apuntando (vida 20)
+OK    sin munición no dispara
+OK    soltar el rifle no empuja al jugador
+OK    volver a agarrar el rifle
+OK    lanzar libera el arma
+OK    lejos del jugador vuelve a chocar
+OK    agarrar el garrote
+OK    sostenerlo en reposo no hace daño
+OK    un golpe daña una sola vez (vida 65)
+OK    el garrote sigue en la mano tras golpear
+OK    fuera de alcance no golpea
+OK    soltar
+OK    HUD vacío sin arma
+Fallos: 0
+~~~
+
+### dinosaur_test: correcta (37 comprobaciones)
+
+~~~text
+OK    deambula (133 m en 2 min)
+OK    no se aleja de su zona (máx. 8.1 m)
+OK    no se hunde ni flota
+OK    gira sin saltos (máx. 4.0 rad/s)
+OK    camina hacia donde mira (desvío máx. 1 grados)
+OK    sin estímulos no cambia de estado
+OK    no ve a través de la pared
+OK    no ve a 23 m
+OK    no ve a su espalda
+OK    ve al jugador y amenaza primero
+OK    después ataca
+OK    alcanza y muerde (4 mordiscos)
+OK    respeta la pausa entre mordiscos
+OK    no se mete dentro del jugador (1.00 m)
+OK    al morir el jugador reaparece y el dinosaurio deja de atacar (WANDER)
+OK    no oye fuera del radio del ruido
+OK    oye y va a investigar
+OK    llega al ruido (0.7 m)
+OK    se rinde y vuelve a deambular
+OK    rodea la pared hasta x=8 (7.7 s)
+OK    rodea la pared hasta x=6 (7.0 s)
+OK    rodea la pared hasta x=11 (6.8 s)
+OK    con poca vida huye
+OK    se aleja (8 -> 21 m)
+OK    se calma
+OK    no vuelve a atacar enseguida
+OK    sale de la esquina (11 m)
+OK    muerto no se mueve ni reacciona
+OK    la cabeza recibe disparos
+OK    un disparo real quita 40 (vida 40)
+OK    agarrar el garrote frente al dinosaurio
+OK    un golpe de garrote cuenta una vez (vida 85)
+OK    el ruido del objeto lo distrae (INVESTIGATE)
+OK    jugador en alto: lo sigue encarando (ATTACK, 1.6 m)
+OK    estrés: posición siempre válida
+OK    estrés: nunca atascado (peor caso 1 s)
+OK    estrés: sin parpadeo de estados (50 cambios, 0 rápidos)
+Fallos: 0
+~~~
+
+### ai_test: correcta (15 comprobaciones)
+
+~~~text
+OK    el raptor acecha primero
+OK    y después ataca
+OK    si te pierde, busca
+OK    y termina rindiéndose
+OK    huele la sangre
+OK    sigue el rastro
+OK    la manada se avisa
+OK    el herbívoro huye del raptor
+OK    el raptor hambriento lo caza
+OK    y se lo come
+OK    comer quita el hambre (97 -> 0)
+OK    come la carne que dejas
+OK    herido y en calma, descansa
+OK    y se recupera
+OK    cinco minutos con todos a la vez sin errores de posición
+Fallos: 0
+~~~
+
+### locomotion_test: correcta (24 comprobaciones)
+
+~~~text
+OK    rig articulado creado
+OK    pie apoyado a la altura del suelo
+OK    pie quieto en coordenadas mundiales
+OK    camina alternando apoyos (27 pasos)
+OK    apoyos sin deslizamiento mientras están plantados
+OK    giro limitado y continuo (0.72 rad/s)
+OK    detecta pendiente y alturas distintas
+OK    normal de pendiente válida
+OK    los dos pies se ajustan al suelo elevado
+OK    cola segmentada compensa el giro
+OK    mandíbula abierta antes del impacto
+OK    cierre de mordida
+OK    tropiezo solicitado
+OK    no muerde mientras tropieza
+OK    recupera equilibrio
+OK    caída solicitada
+OK    caída con inclinación visible
+OK    transición a levantarse
+OK    vuelve a caminar tras levantarse
+OK    una caída desde altura activa pérdida de equilibrio
+OK    F3 muestra geometría de depuración
+OK    muerte con caída procedural
+OK    pose final finita
+OK    noche reduce la visibilidad
+Fallos: 0
+~~~
+
+### ecology_test: correcta (9 comprobaciones)
+
+~~~text
+OK    ecología activa en la escena jugable
+OK    manada elige líder
+OK    personalidad individual estable según nombre
+OK    memoria de encuentro peligroso
+OK    liderazgo pasa a compañero más sano
+OK    correr consume resistencia
+OK    al parar recupera resistencia
+OK    líder muerto no sigue dirigiendo
+OK    90 segundos simulados en la escena Fase 7: posiciones y poses válidas
+Fallos: 0
+~~~
+
+### Prueba estática: correcta
+
+OK: pruebas estáticas de Fase 7 superadas.
+NOTA: ejecuta también el test de humo con Godot 4.8 para validar la escena y la física en tiempo real.
+
+### Escena principal: correcta
+
+Arranque y ejecución sin pantalla durante 240 fotogramas sin errores registrados.

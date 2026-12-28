@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: user-data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 5108 ms
+OK    la entrada a la laguna activa el modo de natación
+OK    la flotación estabiliza al jugador entre el lecho y la superficie
+OK    la cámara queda bajo la superficie y activa el filtro visual submarino
+OK    Ctrl permite sumergirse sin atravesar el fondo
+OK    Espacio permite volver hacia la superficie
+OK    al salir del agua recupera la locomoción terrestre
+Fallos: 0

@@ -1,0 +1,16 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic102logs/reg/audit_stress_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio Fase 9 listo: natación, nueve especies y pruebas de IA.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio: dinosaurios reiniciados.
+OK    40 s simulados en laboratorio: 10 animales, agua, F3 y reinicios sin estados inválidos
+Laboratorio: 8041 ms de pared (sin render)
+OK    al cerrar laboratorio no quedan actores registrados
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 3193 ms
+OK    40 s simulados en isla: 18 animales, lesiones, agua, día/noche y poses válidas
+Isla: 27496 ms de pared (sin render)
+OK    al cerrar la isla no quedan actores registrados
+Fallos de estabilidad: 0

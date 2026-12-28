@@ -1,0 +1,47 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /home/agent/.local/share/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio Fase 10.1: supervivencia activa.
+OK    laboratorio con tres alimentos/bebidas y vendaje, un raptor
+OK    indicador de salud oculto de forma predeterminada
+OK    H muestra indicador contextual
+OK    soltar H oculta indicador
+OK    daño, sangrado, olor y lesión integrados
+Objeto agarrado: Supply3
+OK    agarrar vendaje con rayo real
+OK    vendaje detiene sangrado sin borrar rastro previo
+OK    vendaje consumido, mano liberada
+Objeto agarrado: Supply0
+OK    agarrar botella física
+OK    agua hidrata, cura y conserva dos porciones
+OK    botella se agota exactamente
+OK    botella vacía queda física sin reutilización
+Objeto agarrado: Supply1
+OK    agarrar pan
+OK    clic consume pan y cura
+Objeto agarrado: Supply2
+OK    agarrar lata
+OK    atún cura hasta máximo y alimenta
+OK    lata vacía permanece sin duplicación
+OK    entrada real en agua
+OK    no se usa comida o bebida nadando
+OK    salida real del agua
+OK    correr físicamente agota resistencia
+OK    hidratación crítica ralentiza la recuperación
+OK    reposo en buenas condiciones permite volver a correr
+OK    caída física causa daño y lesión de pierna
+OK    muerte bajo agua: respawn limpio
+OK    la mordida real de la IA activa el daño y olor de Fase 10
+Laboratorio: dinosaurios reiniciados.
+Laboratorio 10.1: jugador y suministros restablecidos.
+OK    F12 repone únicamente cuatro objetos
+Laboratorio: dinosaurios reiniciados.
+Laboratorio 10.1: jugador y suministros restablecidos.
+OK    reinicios repetidos sin duplicados
+OK    limpieza al cerrar laboratorio
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 4403 ms
+Fase 10.1: supervivencia activa en Isla Bruma.
+OK    isla Fase 10 conserva 18 animales y activa 10 suministros
+OK    suministros del campamento inicializados
+Fallos integración supervivencia: 0

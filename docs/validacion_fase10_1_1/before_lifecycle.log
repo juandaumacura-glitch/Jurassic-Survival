@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /home/agent/.local/share/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio Fase 10.1: supervivencia activa.
+Objeto agarrado: Supply0
+OK    agarre físico antes de salir del árbol
+OK    la botella soltada espera separación del jugador
+OK    referencia válida pero fuera del árbol
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+   GDScript backtrace (most recent call first):
+       [0] _restore_player_collisions (res://scripts/player_arm_grab.gd:62)
+       [1] _run (res://tests/arm_lifecycle_test.gd:42)
+       [2] grab (res://tests/arm_lifecycle_test.gd:27)
+       [3] frames (res://tests/arm_lifecycle_test.gd:19)
+OK    limpia objeto separado sin consultar transform global
+OK    restaura el par de colisión incluso fuera del árbol
+OK    la colisión sigue restaurada al reinsertar
+Objeto agarrado: Supply0
+OK    puede volver a agarrar el mismo objeto
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+   GDScript backtrace (most recent call first):
+       [0] _apply_hold_spring (res://scripts/player_arm_grab.gd:106)
+       [1] _physics_process (res://scripts/player_arm_interaction.gd:63)
+       [2] _run (res://tests/arm_lifecycle_test.gd:51)
+       [3] grab (res://tests/arm_lifecycle_test.gd:27)
+       [4] frames (res://tests/arm_lifecycle_test.gd:19)
+ERROR: Parameter "state" is null.
+   at: get_gravity (scene/3d/physics/physics_body_3d.cpp:188)
+   GDScript backtrace (most recent call first):
+       [0] _apply_hold_spring (res://scripts/player_arm_grab.gd:129)
+       [1] _physics_process (res://scripts/player_arm_interaction.gd:63)
+       [2] _run (res://tests/arm_lifecycle_test.gd:51)
+       [3] grab (res://tests/arm_lifecycle_test.gd:27)
+       [4] frames (res://tests/arm_lifecycle_test.gd:19)
+FALLO mano limpia al retirar directamente objeto sujeto
+FALLO agarra pan antes de F12
+Laboratorio: dinosaurios reiniciados.
+Laboratorio 10.1: jugador y suministros restablecidos.
+ERROR: Condition "!is_inside_tree()" is true. Returning: Transform3D()
+   at: get_global_transform (scene/3d/node_3d.cpp:641)
+   GDScript backtrace (most recent call first):
+       [0] _restore_player_collisions (res://scripts/player_arm_grab.gd:62)
+       [1] _physics_process (res://scripts/player_arm_interaction.gd:53)
+       [2] _run (res://tests/arm_lifecycle_test.gd:60)
+       [3] grab (res://tests/arm_lifecycle_test.gd:27)
+       [4] frames (res://tests/arm_lifecycle_test.gd:19)
+OK    F12 con objeto en mano y limpieza inmediata
+OK    F12 elimina anteriores y repone cuatro
+Fallos ciclo de vida del brazo: 2

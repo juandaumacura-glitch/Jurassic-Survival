@@ -1,0 +1,79 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic1022/reg/dynamic_ai_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+OK    laboratorio inicia con cinco animales y nueva IA
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] Cazador: WANDER -> STALK | Nueva presa visible | HUNT
+OK    depredador hambriento detecta y sigue a humano visible
+OK    pared corta línea de visión real
+OK    memoria visual no se actualiza tras la pared
+[JURASSIC][AI_LAB] Cazador: STALK -> SEARCH | Perdió la visión: búsqueda | HUNT
+OK    pérdida de contacto inicia búsqueda
+OK    búsqueda usa pistas, no posición actual
+[JURASSIC][AI_LAB] Cazador: SEARCH -> WANDER | Nueva presa visible | HUNT
+OK    abandona al humano oculto por herbívoro herido visible
+[JURASSIC][AI_LAB] Cazador: WANDER -> ATTACK | Nueva presa visible | HUNT
+OK    inicia caza de nueva presa
+OK    carnívoro dominante no es presa
+[JURASSIC][AI_LAB] Cazador: ATTACK -> REST | Saciado | NONE
+OK    saciado abandona caza y descansa
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] Cazador: WANDER -> STALK | Nueva presa visible | HUNT
+OK    reinicio limpia búsqueda y descansos
+[JURASSIC][AI_LAB] Cazador: STALK -> REST | Fatiga o heridas: retirada | NONE
+[JURASSIC][AI_LAB] Cazador: REST -> FLEE | Fatiga o heridas: retirada | NONE
+OK    abandona por resistencia insuficiente
+OK    retirada borra objetivo activo
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] Cazador: WANDER -> STALK | Nueva presa visible | HUNT
+OK    caza inicial para probar cambio visible
+OK    compromiso impide cambios instantáneos con objetivo visible
+[JURASSIC][AI_LAB] Cazador: STALK -> ATTACK | Nueva presa visible | HUNT
+[JURASSIC][AI_LAB] Cazador: ATTACK -> WANDER | Cambia a objetivo de mayor valor | HUNT
+OK    cambia a presa herida de valor claramente superior
+[JURASSIC][AI_LAB] Cazador: WANDER -> ATTACK | Cambia a objetivo de mayor valor | HUNT
+[JURASSIC][AI_LAB] Cazador: ATTACK -> REST | Límite de persecución | NONE
+OK    abandona persecución al agotar presupuesto
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] Cazador: WANDER -> STALK | Nueva presa visible | HUNT
+OK    nuevo encuentro tras reinicio
+[JURASSIC][AI_LAB] Cazador: STALK -> SEARCH | Perdió la visión: búsqueda | HUNT
+OK    repite pérdida de objetivo
+[JURASSIC][AI_LAB] Cazador: SEARCH -> WANDER | Búsqueda agotada | NONE
+OK    búsqueda sin pistas termina
+OK    abandono incluye intervalo sin fijación repetitiva
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+OK    carnívoro saciado ignora humano no amenazante
+[JURASSIC][AI_LAB] Cazador: WANDER -> REST | Evita depredador dominante | NONE
+[JURASSIC][AI_LAB] Cazador: REST -> FLEE | Evita depredador dominante | NONE
+OK    evita carnívoro dominante visible
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 3
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Investiga ruido | NONE
+[JURASSIC][AI_LAB] Defensor: WANDER -> INVESTIGATE | Investiga ruido | NONE
+[JURASSIC][AI_LAB] Cazador: INVESTIGATE -> WANDER | Nueva presa visible | HUNT
+[JURASSIC][AI_LAB] Defensor: INVESTIGATE -> THREATEN | Defiende espacio personal | DEFEND
+OK    herbívoro territorial advierte o ataca intruso visible
+[JURASSIC][AI_LAB] Defensor: THREATEN -> WANDER | Defensa: perdió contacto | NONE
+OK    defensor no persigue intruso indefinidamente
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 2
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Investiga ruido | NONE
+[JURASSIC][AI_LAB] Cazador: INVESTIGATE -> WANDER | Nueva presa visible | HUNT
+[JURASSIC][AI_LAB] Cazador: WANDER -> ATTACK | Nueva presa visible | HUNT
+OK    reinicios múltiples no duplican animales
+OK    posición finita: Cazador
+OK    posición finita: Presa
+OK    posición finita: Companero
+OK    posición finita: Defensor
+OK    posición finita: Dominante
+Fallos: 0

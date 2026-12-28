@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"gallimimus"
+color = Color(0.58, 0.48, 0.30, 1)
+diet = 1
+attack_style = 0
+body_scale = Vector3(0.82, 0.88, 0.92)
+head_scale = Vector3(0.84, 0.82, 0.86)
+tail_scale = Vector3(1.12, 0.98, 1.12)
+leg_scale = Vector3(1.04, 1.22, 1.02)
+quadruped = false
+crest_style = &"gallimimus"
+max_health = 118.0
+flee_health = 34.0
+walk_speed = 2.75
+run_speed = 7.8
+turn_speed = 6.0
+bite_damage = 7.0
+bite_range = 1.2
+bite_windup = 0.65
+bite_cooldown = 2.2
+sight_range = 27.0
+half_fov_degrees = 145.0
+hunts_player = false
+timid = true
+flee_distance = 23.0
+eats_meat = false
+hunger_rate = 0.18
+hungry_at = 54.0
+pack = &"gallimimus_herd"
+call_range = 38.0
+graze_rate = 4.6
+player_hunt_range = 1.0
+
+lost_sight_grace = 1.0
+search_duration = 7.0
+pursuit_budget = 12.0
+hunt_leash = 20.0
+switch_margin = 12.0
+boldness = 0.2
+curiosity = 0.7
+persistence = 0.2
+cooperation = 0.85

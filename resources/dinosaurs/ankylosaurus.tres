@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"ankylosaurus"
+color = Color(0.35, 0.39, 0.23, 1)
+diet = 1
+attack_style = 2
+territorial = true
+territory_radius = 29.0
+defense_range = 23.0
+body_scale = Vector3(1.58, 1.27, 1.54)
+head_scale = Vector3(0.94, 0.90, 0.94)
+tail_scale = Vector3(1.28, 1.18, 1.40)
+leg_scale = Vector3(1.34, 1.26, 1.34)
+quadruped = true
+crest_style = &"ankylosaurus"
+max_health = 370.0
+flee_health = 108.0
+walk_speed = 1.15
+run_speed = 3.15
+turn_speed = 2.15
+bite_damage = 52.0
+bite_range = 3.1
+bite_windup = 0.76
+bite_cooldown = 2.5
+sight_range = 30.0
+half_fov_degrees = 110.0
+hunts_player = false
+timid = false
+flee_distance = 7.0
+eats_meat = false
+hunger_rate = 0.11
+hungry_at = 56.0
+pack = &"ankylosaurus_group"
+call_range = 24.0
+graze_rate = 4.9
+player_hunt_range = 1.0
+
+lost_sight_grace = 1.0
+search_duration = 8.0
+pursuit_budget = 12.0
+hunt_leash = 16.0
+switch_margin = 16.0
+boldness = 0.75
+curiosity = 0.25
+persistence = 0.3
+cooperation = 0.65
+
+defense_notice_range = 6.0
+defense_attack_range = 4.25
+defense_release_range = 9.0
+defense_leash = 5.0
+defense_budget = 9.0
+defense_warning = 1.1

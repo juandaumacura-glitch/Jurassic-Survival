@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"parasaurolophus"
+color = Color(0.31, 0.48, 0.42, 1)
+diet = 1
+attack_style = 1
+body_scale = Vector3(1.15, 1.06, 1.22)
+head_scale = Vector3(1.02, 0.98, 1.06)
+tail_scale = Vector3(1.18, 1.05, 1.28)
+leg_scale = Vector3(1.12, 1.08, 1.12)
+quadruped = true
+crest_style = &"parasaurolophus"
+max_health = 175.0
+flee_health = 54.0
+walk_speed = 1.85
+run_speed = 5.25
+turn_speed = 3.8
+bite_damage = 12.0
+bite_range = 1.8
+bite_windup = 0.7
+bite_cooldown = 2.2
+sight_range = 23.0
+half_fov_degrees = 135.0
+hunts_player = false
+timid = true
+flee_distance = 19.0
+eats_meat = false
+hunger_rate = 0.16
+hungry_at = 55.0
+pack = &"para_herd"
+call_range = 32.0
+graze_rate = 5.2
+prey = Array[StringName]([])
+player_hunt_range = 1.0
+
+lost_sight_grace = 1.0
+search_duration = 8.0
+pursuit_budget = 14.0
+hunt_leash = 18.0
+switch_margin = 12.0
+boldness = 0.25
+curiosity = 0.5
+persistence = 0.25
+cooperation = 0.8

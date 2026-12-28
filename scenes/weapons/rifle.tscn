@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/firearm.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="mesh0"]
+material = SubResource("mat0")
+size = Vector3(0.07, 0.09, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.07, 0.09, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.35, 0.2, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("mat1")
+size = Vector3(0.08, 0.14, 0.28)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(0.08, 0.14, 0.28)
+
+[node name="Rifle" type="RigidBody3D"]
+mass = 3.5
+continuous_cd = true
+script = ExtResource("1")
+weapon_name = "Rifle"
+
+[node name="Mesh0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.05)
+mesh = SubResource("mesh0")
+
+[node name="Collision0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, -0.05)
+shape = SubResource("shape0")
+
+[node name="Mesh1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.04, 0.36)
+mesh = SubResource("mesh1")
+
+[node name="Collision1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.04, 0.36)
+shape = SubResource("shape1")
+

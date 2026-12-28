@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: user-data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 3879 ms
+OK    raptor y T. rex se identifican como carnívoros
+OK    triceratops y estegosaurio se identifican como herbívoros
+OK    allosaurus, gallimimus y ankylosaurus tienen dietas propias
+OK    las fichas de los depredadores definen presas válidas
+OK    la pareja de raptores conserva su manada y el ejemplar norte no intenta cruzar la isla
+OK    cada dinosaurio conserva una ficha independiente para ajustes individuales
+OK    los carnívoros no se seleccionan entre sí como presa
+OK    el triceratops reconoce a un carnívoro dentro de su territorio
+OK    el estegosaurio también defiende su territorio
+OK    parasaurolophus y gallimimus son huidizos, no combatientes territoriales
+OK    ankylosaurus reconoce intrusos carnívoros en su territorio
+OK    los ankylosaurus comparten grupo defensivo
+OK    triceratops embiste; estegosaurio y ankylosaurus usan la cola
+OK    los cuadrúpedos tienen extremidades delanteras animadas
+OK    las nuevas especies cargan identidad y silueta propias
+OK    manadas de gallimimus y pareja de allosaurus están coordinadas
+OK    el compañero de allosaurus intenta reunirse con su líder
+OK    el grito de un herbívoro herido atrae la atención de un carnívoro cercano
+OK    un herbívoro territorial investiga disparos, pero reserva el ataque para carnívoros identificados
+OK    el herbívoro busca una zona para pastar cuando tiene hambre
+Fallos: 0

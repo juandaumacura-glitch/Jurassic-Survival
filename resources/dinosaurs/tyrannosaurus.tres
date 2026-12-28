@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"tyrannosaurus"
+color = Color(0.39, 0.31, 0.20, 1)
+diet = 0
+attack_style = 0
+body_scale = Vector3(1.55, 1.42, 1.50)
+head_scale = Vector3(1.42, 1.35, 1.45)
+tail_scale = Vector3(1.22, 1.15, 1.32)
+leg_scale = Vector3(1.35, 1.32, 1.35)
+max_health = 390.0
+flee_health = 115.0
+walk_speed = 1.65
+run_speed = 4.65
+turn_speed = 2.5
+bite_damage = 58.0
+bite_range = 3.25
+bite_windup = 0.78
+bite_cooldown = 2.25
+sight_range = 25.0
+half_fov_degrees = 78.0
+smell_range = 28.0
+hunts_player = true
+timid = false
+stalks = false
+pounce_distance = 5.0
+pack = &""
+eats_meat = true
+hunger_rate = 0.46
+hungry_at = 36.0
+prey = Array[StringName]([&"herbivoro", &"parasaurolophus", &"triceratops", &"stegosaurus", &"gallimimus", &"ankylosaurus"])
+player_hunt_range = 23.0
+
+lost_sight_grace = 3.0
+search_duration = 18.0
+pursuit_budget = 28.0
+hunt_leash = 32.0
+switch_margin = 18.0
+boldness = 0.85
+curiosity = 0.4
+persistence = 0.6
+cooperation = 0.0
+
+defense_notice_range = 9.0
+defense_attack_range = 5.5
+defense_release_range = 12.0
+defense_leash = 8.0
+defense_budget = 12.0
+defense_warning = 1.2

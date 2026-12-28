@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /home/agent/.local/share/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio Fase 10.1: supervivencia activa.
+Objeto agarrado: Supply0
+OK    agarre físico antes de salir del árbol
+OK    la botella soltada espera separación del jugador
+OK    referencia válida pero fuera del árbol
+OK    limpia objeto separado sin consultar transform global
+OK    restaura el par de colisión incluso fuera del árbol
+OK    la colisión sigue restaurada al reinsertar
+Objeto agarrado: Supply0
+OK    puede volver a agarrar el mismo objeto
+OK    mano limpia al retirar directamente objeto sujeto
+Objeto agarrado: Supply1
+OK    agarra pan antes de F12
+Laboratorio: dinosaurios reiniciados.
+Laboratorio 10.1: jugador y suministros restablecidos.
+OK    F12 con objeto en mano y limpieza inmediata
+OK    F12 elimina anteriores y repone cuatro
+Fallos ciclo de vida del brazo: 0

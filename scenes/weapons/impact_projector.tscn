@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/firearm.gd" id="1"]
+[ext_resource type="AudioStream" path="res://audio/sfx/heavy.wav" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="mat0"]
+albedo_color = Color(0.24, 0.2, 0.13, 1)
+[sub_resource type="BoxMesh" id="mesh0"]
+material = SubResource("mat0")
+size = Vector3(0.24, 0.21, 0.76)
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.24, 0.21, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="mat1"]
+albedo_color = Color(0.68, 0.42, 0.13, 1)
+[sub_resource type="BoxMesh" id="mesh1"]
+material = SubResource("mat1")
+size = Vector3(0.31, 0.24, 0.2)
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(0.31, 0.24, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="mat2"]
+albedo_color = Color(0.16, 0.17, 0.17, 1)
+[sub_resource type="BoxMesh" id="mesh2"]
+material = SubResource("mat2")
+size = Vector3(0.13, 0.2, 0.14)
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(0.13, 0.2, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="mat3"]
+albedo_color = Color(0.58, 0.6, 0.55, 1)
+[sub_resource type="BoxMesh" id="mesh3"]
+material = SubResource("mat3")
+size = Vector3(0.12, 0.08, 0.33)
+[sub_resource type="BoxShape3D" id="shape3"]
+size = Vector3(0.12, 0.08, 0.33)
+
+[node name="ImpactProjector" type="RigidBody3D"]
+mass = 2.0
+continuous_cd = true
+script = ExtResource("1")
+weapon_name = "Proyector de impacto"
+ammo = 7
+damage = 54.0
+fire_interval = 1.05
+event_radius = 52.0
+muzzle_point = Vector3(0, 0.02, -0.44)
+grip_point = Vector3(0, -0.10, 0.22)
+action_sound = ExtResource("2")
+
+[node name="Mesh0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.02)
+mesh = SubResource("mesh0")
+
+[node name="Shape0" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0.02)
+shape = SubResource("shape0")
+
+[node name="Mesh1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, -0.3)
+mesh = SubResource("mesh1")
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.03, -0.3)
+shape = SubResource("shape1")
+
+[node name="Mesh2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.13, 0.25)
+mesh = SubResource("mesh2")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.13, 0.25)
+shape = SubResource("shape2")
+
+[node name="Mesh3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.15, 0.02)
+mesh = SubResource("mesh3")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.15, 0.02)
+shape = SubResource("shape3")

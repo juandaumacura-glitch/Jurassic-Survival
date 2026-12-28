@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: [directorio_temporal]/lab_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+OK    la escena independiente de laboratorio se puede cargar
+Laboratorio Fase 9 listo: natación, nueve especies y pruebas de IA.
+OK    el laboratorio instancia el controlador de jugador
+OK    el jugador se registra para las áreas de agua y la percepción
+OK    existe un volumen de agua con eventos de entrada y salida
+OK    la superficie y el fondo del tanque tienen alturas válidas
+OK    el laboratorio contiene muestras de las nueve especies
+OK    las nueve especies mantienen fichas y dietas diferenciadas
+OK    la escena de ensayo incluye navegación para los dinosaurios
+OK    entrar en el volumen del tanque activa natación
+OK    el controlador recibe la cota de agua
+OK    salir del volumen devuelve el movimiento terrestre
+Laboratorio: dinosaurios reiniciados.
+OK    F12 restaura la vida de las muestras del laboratorio
+Fallos laboratorio: 0

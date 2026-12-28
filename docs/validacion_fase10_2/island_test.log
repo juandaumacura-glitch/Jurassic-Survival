@@ -1,0 +1,37 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic102logs/reg/island_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 3256 ms
+OK    malla de terreno y geometría terrestre generadas
+OK    jugador aparece sobre la colisión correcta
+OK    colisión reproduce la pendiente
+OK    relieve diferenciado: mirador y cuenca de laguna
+OK    malla de navegación con 3261 polígonos
+OK    ruta transitable hasta Campamento
+OK    ruta transitable hasta Bosque
+OK    ruta transitable hasta Laguna
+OK    ruta transitable hasta Mirador
+OK    ruta transitable hasta Cabo norte
+OK    la navegación excluye un tronco (despeje 1.25 m)
+OK    vegetación tropical y arbustos distribuidos
+OK    instancias agrupadas en lotes espaciales
+OK    el rayo de percepción reconoce un arbusto real
+OK    el claro no bloquea la vista por follaje
+OK    carnívoro reconoce al jugador en claro
+OK    la cobertura interrumpe la visión completa
+OK    la visión regresa al retirar cobertura
+OK    marcha del jugador sobre terreno natural
+OK    entrar en el lago activa natación
+OK    el agua profunda ya no teletransporta al jugador
+OK    F2 abre mapa de altura real
+OK    F9 alterna ciclo ambiental
+OK    cinco opciones de equipo conservadas en campamento
+OK    dieciocho dinosaurios de nueve especies pueblan la isla
+OK    hay nueve especies carnívoras y herbívoras distintas
+OK    30 segundos simulados de ecosistema sin posiciones inválidas ni caída al mar
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 205, "rocks": 36, "bushes": 121, "ferns": 194, "grass": 600, "instances": 1923, "batches": 251 } | generación 2533 ms
+OK    ajuste de densidad reduce instancias (3169 -> 1923)
+OK    semilla conserva terreno aunque cambie densidad
+OK    modo de menor densidad mantiene física y navegación
+Fallos: 0

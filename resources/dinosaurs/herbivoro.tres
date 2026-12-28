@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DinosaurData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dinosaur_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"herbivoro"
+color = Color(0.25, 0.42, 0.2, 1)
+diet = 1
+attack_style = 1
+body_scale = Vector3(1.08, 1.05, 1.1)
+head_scale = Vector3(1.05, 1.0, 1.0)
+tail_scale = Vector3(1.0, 1.0, 0.82)
+leg_scale = Vector3(1.12, 1.08, 1.12)
+quadruped = true
+max_health = 150.0
+flee_health = 55.0
+walk_speed = 1.55
+run_speed = 4.8
+turn_speed = 3.2
+bite_damage = 24.0
+bite_range = 2.55
+bite_windup = 0.55
+bite_cooldown = 1.8
+sight_range = 20.0
+half_fov_degrees = 130.0
+hunts_player = false
+timid = true
+flee_distance = 15.0
+eats_meat = false
+hunger_rate = 0.14
+hungry_at = 55.0
+graze_rate = 4.5
+player_hunt_range = 1.0

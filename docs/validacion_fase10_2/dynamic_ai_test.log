@@ -1,0 +1,76 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic102logs/reg/dynamic_ai_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2: IA dinámica activa.
+OK    laboratorio inicia con cinco animales y nueva IA
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] WANDER -> STALK | Nueva presa visible
+OK    depredador hambriento detecta y sigue a humano visible
+OK    pared corta línea de visión real
+OK    memoria visual no se actualiza tras la pared
+[JURASSIC][AI_LAB] STALK -> SEARCH | Perdió la visión: búsqueda
+OK    pérdida de contacto inicia búsqueda
+OK    búsqueda usa pistas, no posición actual
+[JURASSIC][AI_LAB] SEARCH -> WANDER | Nueva presa visible
+OK    abandona al humano oculto por herbívoro herido visible
+[JURASSIC][AI_LAB] WANDER -> ATTACK | Nueva presa visible
+OK    inicia caza de nueva presa
+OK    carnívoro dominante no es presa
+[JURASSIC][AI_LAB] ATTACK -> REST | Saciado
+OK    saciado abandona caza y descansa
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] WANDER -> STALK | Nueva presa visible
+OK    reinicio limpia búsqueda y descansos
+[JURASSIC][AI_LAB] STALK -> REST | Fatiga o heridas: retirada
+[JURASSIC][AI_LAB] REST -> FLEE | Fatiga o heridas: retirada
+OK    abandona por resistencia insuficiente
+OK    retirada borra objetivo activo
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] WANDER -> STALK | Nueva presa visible
+OK    caza inicial para probar cambio visible
+OK    compromiso impide cambios instantáneos con objetivo visible
+[JURASSIC][AI_LAB] STALK -> ATTACK | Nueva presa visible
+[JURASSIC][AI_LAB] ATTACK -> WANDER | Cambia a objetivo de mayor valor
+OK    cambia a presa herida de valor claramente superior
+[JURASSIC][AI_LAB] WANDER -> ATTACK | Cambia a objetivo de mayor valor
+[JURASSIC][AI_LAB] ATTACK -> REST | Límite de persecución
+OK    abandona persecución al agotar presupuesto
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+[JURASSIC][AI_LAB] WANDER -> STALK | Nueva presa visible
+OK    nuevo encuentro tras reinicio
+[JURASSIC][AI_LAB] STALK -> SEARCH | Perdió la visión: búsqueda
+OK    repite pérdida de objetivo
+[JURASSIC][AI_LAB] SEARCH -> WANDER | Búsqueda agotada
+OK    búsqueda sin pistas termina
+OK    abandono incluye intervalo sin fijación repetitiva
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+OK    carnívoro saciado ignora humano no amenazante
+[JURASSIC][AI_LAB] WANDER -> REST | Evita depredador dominante
+[JURASSIC][AI_LAB] REST -> FLEE | Evita depredador dominante
+OK    evita carnívoro dominante visible
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 3
+[JURASSIC][AI_LAB] WANDER -> INVESTIGATE | Investiga ruido
+[JURASSIC][AI_LAB] INVESTIGATE -> WANDER | Nueva presa visible
+OK    herbívoro territorial advierte o ataca intruso visible
+OK    defensor no persigue intruso indefinidamente
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 2
+[JURASSIC][AI_LAB] WANDER -> INVESTIGATE | Investiga ruido
+[JURASSIC][AI_LAB] INVESTIGATE -> WANDER | Nueva presa visible
+[JURASSIC][AI_LAB] WANDER -> ATTACK | Nueva presa visible
+OK    reinicios múltiples no duplican animales
+OK    posición finita: Cazador
+OK    posición finita: Presa
+OK    posición finita: Companero
+OK    posición finita: Defensor
+OK    posición finita: Dominante
+Fallos: 0

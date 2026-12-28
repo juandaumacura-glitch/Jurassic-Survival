@@ -1,0 +1,75 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: [directorio_temporal]/dinosaur_test/data/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    deambula (133 m en 2 min)
+OK    no se aleja de su zona (máx. 8.1 m)
+OK    no se hunde ni flota
+OK    gira sin saltos (máx. 4.0 rad/s)
+OK    camina hacia donde mira (desvío máx. 1 grados)
+OK    sin estímulos no cambia de estado
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    no ve a través de la pared
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    no ve a 23 m
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    no ve a su espalda
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    ve al jugador y amenaza primero
+OK    después ataca
+OK    alcanza y muerde (4 mordiscos)
+OK    respeta la pausa entre mordiscos
+OK    no se mete dentro del jugador (1.00 m)
+OK    al morir el jugador reaparece y el dinosaurio deja de atacar (WANDER)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    no oye fuera del radio del ruido
+OK    oye y va a investigar
+OK    llega al ruido (0.7 m)
+OK    se rinde y vuelve a deambular
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    rodea la pared hasta x=8 (7.7 s)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    rodea la pared hasta x=6 (7.0 s)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    rodea la pared hasta x=11 (6.8 s)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    con poca vida huye
+OK    se aleja (8 -> 21 m)
+OK    se calma
+OK    no vuelve a atacar enseguida
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    sale de la esquina (11 m)
+OK    muerto no se mueve ni reacciona
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    la cabeza recibe disparos
+OK    un disparo real quita 40 (vida 40)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+Objeto agarrado: Club
+OK    agarrar el garrote frente al dinosaurio
+OK    un golpe de garrote cuenta una vez (vida 85)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    el ruido del objeto lo distrae (INVESTIGATE)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    jugador en alto: lo sigue encarando (ATTACK, 1.6 m)
+Jurassic Survival - Fase 7.1 iniciada.
+Controles: WASD mover | SHIFT correr | ratón mirar | E agarrar | clic usar | clic derecho apuntar | G lanzar | Q cambiar equipo | X soltar espalda | F10 inspección | ESC ratón.
+OK    estrés: posición siempre válida
+OK    estrés: nunca atascado (peor caso 1 s)
+OK    estrés: sin parpadeo de estados (50 cambios, 0 rápidos)
+Fallos: 0

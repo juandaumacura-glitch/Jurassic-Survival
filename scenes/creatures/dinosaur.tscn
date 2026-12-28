@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/dinosaur.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/creatures/perception.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/creatures/hitbox.gd" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.45, 0.32, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="Body"]
+material = SubResource("skin")
+size = Vector3(0.8, 0.8, 1.5)
+
+[sub_resource type="BoxMesh" id="Tail"]
+material = SubResource("skin")
+size = Vector3(0.3, 0.3, 1.4)
+
+[sub_resource type="BoxMesh" id="Neck"]
+material = SubResource("skin")
+size = Vector3(0.35, 0.6, 0.4)
+
+[sub_resource type="BoxMesh" id="Skull"]
+material = SubResource("skin")
+size = Vector3(0.45, 0.4, 0.8)
+
+[sub_resource type="BoxMesh" id="Thigh"]
+material = SubResource("skin")
+size = Vector3(0.22, 0.95, 0.3)
+
+[sub_resource type="BoxMesh" id="Thigh2"]
+material = SubResource("skin")
+size = Vector3(0.22, 0.95, 0.3)
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.6
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="headshape"]
+size = Vector3(0.5, 0.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="tailshape"]
+size = Vector3(0.35, 0.35, 1.4)
+
+[node name="Dinosaur" type="CharacterBody3D"]
+script = ExtResource("1")
+collision_mask = 1
+floor_snap_length = 0.3
+platform_floor_layers = 0
+platform_wall_layers = 0
+platform_on_leave = 2
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("capsule")
+
+[node name="Perception" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Hitbox" type="AnimatableBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("3")
+
+[node name="HeadShape" type="CollisionShape3D" parent="Hitbox"]
+position = Vector3(0, 1.8, -1)
+shape = SubResource("headshape")
+
+[node name="TailShape" type="CollisionShape3D" parent="Hitbox"]
+position = Vector3(0, 1.2, 1.4)
+shape = SubResource("tailshape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Head" type="Node3D" parent="Model"]
+position = Vector3(0, 1.35, -0.65)
+
+[node name="LegLeft" type="Node3D" parent="Model"]
+position = Vector3(-0.3, 0.95, 0.2)
+
+[node name="LegRight" type="Node3D" parent="Model"]
+position = Vector3(0.3, 0.95, 0.2)
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.15, 0.1)
+mesh = SubResource("Body")
+
+[node name="Tail" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 1.2, 1.4)
+mesh = SubResource("Tail")
+
+[node name="Neck" type="MeshInstance3D" parent="Model/Head"]
+position = Vector3(0, 0.2, -0.05)
+mesh = SubResource("Neck")
+
+[node name="Skull" type="MeshInstance3D" parent="Model/Head"]
+position = Vector3(0, 0.55, -0.35)
+mesh = SubResource("Skull")
+
+[node name="Thigh" type="MeshInstance3D" parent="Model/LegLeft"]
+position = Vector3(0, -0.45, 0)
+mesh = SubResource("Thigh")
+
+[node name="Thigh2" type="MeshInstance3D" parent="Model/LegRight"]
+position = Vector3(0, -0.45, 0)
+mesh = SubResource("Thigh2")
