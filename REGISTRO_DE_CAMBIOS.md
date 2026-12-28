@@ -55,3 +55,12 @@
 - dinosaur_debug.gd, scripts/world/fase10_ai_lab.gd y phase7_lab.gd: relación/identidad en F3, R/T, protección de tipos del laboratorio y corrección de cadena de texto; scripts/world/island_survival.gd actualiza mensaje de fase.
 - project.godot: comentario 10.2.2 y seis advertencias relacionadas con variables elevadas a errores. Renderer, escena principal y controles globales intactos.
 - tests/relations_ai_test.gd/.uid, tests/run_all.ps1, tests/test_project.py y nuevo tests/run_strict.py (auditoría aislada de 42 categorías).
+
+
+## 10.2.3 — Banco de desarrollo
+- Nuevos módulos `scripts/development/` y UIDs: fichas, interfaz de perfiles/matriz, telemetría, coordinador del panel y laboratorio.
+- Escenas `fase10_dev_lab.tscn`, `fase10_dev_island.tscn` y `development/dev_workbench.tscn`: sólo para desarrollo. Se mantienen scene F5, recursos y controles anteriores.
+- `entity_relations.gd`: se extrae la elegibilidad por perfil compartida entre matriz e IA; reglas de identidad, manada, vida, distancia y carroña conservadas.
+- `project.godot`: declara explícitamente la ruta del registro, que antes dependía del valor predeterminado del motor.
+- `tests/dev_workbench_test.gd` y UID, `tests/run_qa.py`, catálogo PowerShell y pruebas estáticas actualizados. `tools/audit_assets.py`: inventario de recursos externos.
+- Notas, auditoría y documentación de flujo; ningún recurso original modificado ni ningún archivo eliminado.

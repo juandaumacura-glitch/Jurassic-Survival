@@ -338,12 +338,22 @@ check("var _cover_goal" in (ROOT / "scripts/creatures/dinosaur_ecology.gd").read
       "La cobertura debe poseer y usar sus variables en su propio módulo")
 check("gdscript/warnings/unused_private_class_variable=2" in (ROOT / "project.godot").read_text(encoding="utf-8"),
       "No desactivar la advertencia de variables privadas")
+# Fase 10.2.3: herramientas exclusivas de escenas de desarrollo.
+for rel in ("scenes/fase10_dev_lab.tscn", "scenes/fase10_dev_island.tscn",
+            "scenes/development/dev_workbench.tscn", "tests/dev_workbench_test.gd", "tests/run_qa.py"):
+    check((ROOT / rel).is_file(), f"Falta herramienta: {rel}")
+for path in (ROOT / "scripts/development").glob("*.gd"):
+    check(path.with_suffix(".gd.uid").is_file(), f"Falta UID: {path.name}")
+check("DeveloperWorkbench" not in (ROOT / "scenes/fase10.tscn").read_text(encoding="utf-8"),
+      "El banco de trabajo no debe cargarse en la partida normal")
+check('"dev_workbench_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
+      "Falta regresión del banco de desarrollo")
 if errors:
     print("FALLO:")
     for error in errors:
         print(" -", error)
     sys.exit(1)
 
-print("OK: pruebas estáticas de Fase 10.2.2 y fases anteriores superadas.")
+print("OK: pruebas estáticas de Fase 10.2.3 y fases anteriores superadas.")
 print("NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.")
 

@@ -1,0 +1,44 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: user-data-aislado/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+OK    Ficha válida: raptor
+OK    Ficha válida: tyrannosaurus
+OK    Ficha válida: allosaurus
+OK    Ficha válida: dilophosaurus
+OK    Ficha válida: triceratops
+OK    Ficha válida: stegosaurus
+OK    Ficha válida: ankylosaurus
+OK    Ficha válida: gallimimus
+OK    Ficha válida: parasaurolophus
+OK    Ficha y presas sin modificar original
+OK    Rechaza distancias defensivas incoherentes
+OK    Exporta borrador aislado
+OK    Borrador recuperable
+OK    Rechaza escritura en res://
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+OK    Laboratorio listo, panel cerrado
+OK    Abrir pausa y bloquea jugador
+OK    Entrada del brazo bloqueada
+OK    Simulación sin control del jugador
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+OK    Reconstruye actor con perfil completo
+OK    Ficha original intacta
+OK    Retira actor reiniciado de telemetría
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Explorar | NONE
+OK    Registra transición
+OK    Detecta bloqueo con actor inmóvil y ruta activa
+OK    No marca actor sin ruta
+OK    Historial y muestras acotados
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+OK    Restauración del escenario original
+OK    Cerrar restaura entrada y pausa
+OK    Conserva pausa anterior
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 4103 ms
+Fase 10.2.2: supervivencia e IA ecológica activas.
+OK    La isla no permite aplicar borradores
+OK    Monitor conectado a la isla

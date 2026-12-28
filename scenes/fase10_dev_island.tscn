@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fase10.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/development/dev_workbench.tscn" id="2"]
+
+[node name="IslaBrumaDesarrollo" type="Node3D"]
+
+[node name="IslaBruma" parent="." instance=ExtResource("1")]
+
+[node name="DeveloperWorkbench" parent="." instance=ExtResource("2")]

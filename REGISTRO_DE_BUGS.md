@@ -53,3 +53,12 @@
 | Medio | Huidizo daba prioridad al jugador frente a un depredador visible. | Ponderación de proximidad y peligro en IA dinámica; el comportamiento histórico se conserva. |
 | Medio | Distancia horizontal invadía espacio personal desde desniveles sin ruta alcanzable. | Percepción/distancia defensiva 3D y guardia de altura proyectada sobre navegación. |
 | Pendiente | El motor sigue usando cápsulas físicas y mallas procedurales; la visión no es un modelo anatómico exacto. | Validación de alturas, rutas y visibilidad simplificada; futura fase esquelética. |
+
+
+## 10.2.3 — Banco propio de desarrollo
+| Nivel | Hallazgo | Resolución |
+|---|---|---|
+| Alto (durante implementación) | El tipo de una comparación con Dictionary en dev_telemetry.gd no se pudo inferir; la carga de los scripts dependientes fallaba. | Declaración bool explícita y comprobación estricta. |
+| Medio (preventivo) | Edición accidental de fichas compartidas, aplicación sin reinicializar sentidos/personalidad, sobrescritura de recursos. | Copias profundas, validación, escenario controlado y borradores únicos fuera del proyecto. |
+| Medio (preventivo) | Actor recreado con ID obsoleto, panel con jugador activo o pausa persistente tras cerrar. | Seguimiento por ID, actualización de selección, suspensión temporal de entrada y restauración de pausa/ratón. |
+| Bajo (limitación) | Una alerta de bloqueo no equivale a error confirmado; métricas headless no representan Vulkan. | Sólo telemetría, historial acotado, ajuste y verificación gráfica pendientes. |

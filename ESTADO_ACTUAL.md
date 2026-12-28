@@ -1,5 +1,7 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.2 — Identidad ecológica y auditoría de variables.** Base 10.2.1 conservada; nueva versión pendiente de confirmación manual del jugador.
+**Fase 10.2.3 — Banco propio de desarrollo.** Base 10.2.2 conservada; nueva versión pendiente de confirmación manual del jugador.
+- Escenas de desarrollo independientes: `scenes/fase10_dev_lab.tscn` y `scenes/fase10_dev_island.tscn`, F1 para el banco de trabajo. F5 conserva la isla normal.
+- Editor de copias de perfiles, matriz de relaciones, inspector de IA, historial acotado, alertas pasivas de bloqueo, monitor de rendimiento, runner QA e inventario de recursos. Ver FASE_10_2_3_NOTAS.md.
 - Godot 4.8 Stable, Vulkan Forward+, GDScript; sin plugins nuevos.
 - Isla principal: 18 dinosaurios, nueve especies. IA dinámica, defensa independiente de la caza, identificación por clase y relación ecológica.
 - Laboratorio scenes/fase10_ai_lab.tscn: escenarios anteriores, nuevo ensayo R/T de aliados y rivales; F3 y panel muestran identidad, relación, intención, motivo y fallos de ruta.

@@ -1,0 +1,56 @@
+{
+  "assets": [
+    {
+      "path": "audio/sfx/compact.wav",
+      "bytes": 11068,
+      "sha256": "85168b79a9d7283bc08fd641a1b76ad79966decbff79f6367af9088f1a041030",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/empty.wav",
+      "bytes": 4012,
+      "sha256": "c7554219e8b0ca91a0c8740232d2c7abb6dce084cbf0b0a8929aa1c0dc3d769c",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/equip.wav",
+      "bytes": 7540,
+      "sha256": "8d4965ced0f05c3b94d80a5d10ff8e17ab7d6adc291cbf5fd37e93432c6c6f8d",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/heavy.wav",
+      "bytes": 22534,
+      "sha256": "11db19914c22f564d6e15398e96463e0e0ab697565eea724e8482a23a4c3e8c1",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/impact.wav",
+      "bytes": 9746,
+      "sha256": "e2b701b3515ecf0bfc1ff7f7f08cacd3568bd4a2f91978a78ee9fdb03ce9ccf0",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/pulse.wav",
+      "bytes": 15038,
+      "sha256": "ebf3927b54a6270962fc9eba2d0b5500a0d4b36a81dadf59f96dc492804fac51",
+      "import_metadata": true
+    },
+    {
+      "path": "audio/sfx/swing.wav",
+      "bytes": 13274,
+      "sha256": "2fdb0f0f239ab1939ad40c5c2b3661dcdff5197af565c7bdc8c0e1f5aaf83190",
+      "import_metadata": true
+    },
+    {
+      "path": "docs/Mapa_Isla_Bruma.png",
+      "bytes": 100486,
+      "sha256": "d4e5b9938b8320dfd661db58f40a6178490631e8e768d060d27410e68ea1074f",
+      "import_metadata": true
+    }
+  ],
+  "total_bytes": 183698,
+  "duplicates": [],
+  "issues": [],
+  "note": "No verifica licencias, escala, mallas, texturas ni rendimiento GPU."
+}

@@ -41,7 +41,7 @@ try {
         throw "Importación fallida. Revisa import.log."
     }
     if (-not (Run-Check "static" "python" @("tests/test_project.py"))) { $failures += "static" }
-    foreach ($test in @("script_validation_test", "diagnostics_test", "runtime_smoke_test", "dinosaur_loading_test", "arm_physics_test", "weapons_test", "dinosaur_test", "ai_test", "locomotion_test", "ecology_test", "equipment_test", "injury_test", "island_test", "swimming_test", "species_ai_test", "lab_test", "audit_regression_test", "audit_stress_test", "survival_vitals_test", "survival_integration_test", "arm_lifecycle_test", "survival_contact_regression_test", "dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "relations_ai_test")) {
+    foreach ($test in @("script_validation_test", "diagnostics_test", "runtime_smoke_test", "dinosaur_loading_test", "arm_physics_test", "weapons_test", "dinosaur_test", "ai_test", "locomotion_test", "ecology_test", "equipment_test", "injury_test", "island_test", "swimming_test", "species_ai_test", "lab_test", "audit_regression_test", "audit_stress_test", "survival_vitals_test", "survival_integration_test", "arm_lifecycle_test", "survival_contact_regression_test", "dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "relations_ai_test", "dev_workbench_test")) {
         if (-not (Run-Check $test $Godot @("--headless", "--fixed-fps", "60", "--path", ".", "--script", "res://tests/$test.gd"))) {
             $failures += $test
         }

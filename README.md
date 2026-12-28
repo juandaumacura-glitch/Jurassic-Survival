@@ -1,5 +1,11 @@
-# Jurassic Survival — Fase 10.2.2: Identidad ecológica y auditoría de IA
+# Jurassic Survival — Fase 10.2.3: Herramientas propias de desarrollo
 Proyecto 3D original de supervivencia y exploración, inspirado en la filosofía de los juegos de dinosaurios de finales de los noventa. Godot **4.8**, Windows 10/11, renderizador Forward+ (Vulkan).
+
+## Actualización 10.2.3 — Herramientas propias
+- F5: partida normal sin herramientas. F6 en `scenes/fase10_dev_lab.tscn`: patio de pruebas. F6 en `scenes/fase10_dev_island.tscn`: monitor de la isla.
+- F1: abre/cierra panel pausado; Simular permite observar sin controlar al jugador. Ajusta las nueve fichas sobre copias, comprueba matriz, observa transiciones/fallos y mide rendimiento. Exporta borradores sin alterar el repositorio.
+- Regresiones: `python tests/run_qa.py --godot godot --jobs 2`; inventario de recursos: `python tools/audit_assets.py`.
+- [Guía de uso](FASE_10_2_3_NOTAS.md) y [auditoría](docs/AUDITORIA_FASE_10_2_3.md).
 
 ## Actualización 10.2.2 — Reconocimiento de entidades
 La clase real de una entidad identifica al jugador, un dinosaurio vivo o un cadáver. La dieta, especie, pertenencia a manada y agresor confirmado definen su relación; la intención HUNT/DEFEND/COMPETE sigue separada. Los ruidos desconocidos no son jugadores. Los huidizos ponderan proximidad y peligro de las amenazas visibles. Se limita el acceso a posiciones elevadas sin navegación.

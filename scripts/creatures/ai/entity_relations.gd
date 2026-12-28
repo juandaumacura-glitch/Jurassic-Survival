@@ -21,30 +21,49 @@ static func identity(candidate: Node3D) -> Identity:
 		DinosaurData.Diet.OMNIVORE: return Identity.OMNIVORE
 	return Identity.UNKNOWN
 
+## Reglas de perfil sin mundo, percepción, manada ni distancias.
+## La matriz de desarrollo comparte estas reglas con la IA en ejecución.
+static func profile_predator(profile: DinosaurData) -> bool:
+	return profile != null and (profile.diet == DinosaurData.Diet.CARNIVORE or (profile.diet == DinosaurData.Diet.OMNIVORE and profile.eats_meat and not profile.prey.is_empty()))
+
+static func profile_can_hunt(observer: DinosaurData, candidate: DinosaurData = null, player: bool = false) -> bool:
+	if observer == null or observer.timid or not observer.eats_meat or observer.diet == DinosaurData.Diet.HERBIVORE:
+		return false
+	if player:
+		return observer.hunts_player
+	return candidate != null and candidate.species != observer.species and not profile_predator(candidate) and observer.prey.has(candidate.species)
+
+static func profile_can_defend(observer: DinosaurData, candidate: DinosaurData = null, player: bool = false) -> bool:
+	if observer == null or observer.timid:
+		return false
+	if player:
+		return observer.diet != DinosaurData.Diet.HERBIVORE or observer.territorial
+	if candidate == null:
+		return false
+	if observer.diet == DinosaurData.Diet.HERBIVORE:
+		return observer.territorial and profile_predator(candidate)
+	return profile_predator(candidate) or candidate.territorial
+
 static func is_predator(candidate: Node3D) -> bool:
 	var kind := identity(candidate)
-	return kind == Identity.CARNIVORE or (kind == Identity.OMNIVORE and candidate.data.eats_meat and not candidate.data.prey.is_empty())
+	return (kind == Identity.CARNIVORE or kind == Identity.OMNIVORE) and profile_predator(candidate.data)
 
 static func same_pack(observer: DinosaurCore, candidate: Node3D) -> bool:
 	return is_instance_valid(candidate) and candidate is DinosaurCore and observer.shares_pack_with(candidate)
 
 static func can_hunt(observer: DinosaurCore, candidate: Node3D) -> bool:
-	if not observer._valid(candidate) or candidate == observer or observer.data.timid or not observer.data.eats_meat 			or observer.data.diet == DinosaurData.Diet.HERBIVORE:
+	if not observer._valid(candidate) or candidate == observer:
 		return false
 	if candidate is PlayerController:
-		return observer.data.hunts_player and observer._distance_to(candidate.global_position) <= observer.data.player_hunt_range
-	return candidate is DinosaurCore and not same_pack(observer, candidate) 		and candidate.data.species != observer.data.species and not is_predator(candidate) 		and observer.can_hunt_species(candidate.data.species)
+		return profile_can_hunt(observer.data, null, true) and observer._distance_to(candidate.global_position) <= observer.data.player_hunt_range
+	return candidate is DinosaurCore and not same_pack(observer, candidate) and profile_can_hunt(observer.data, candidate.data)
 
 static func can_defend(observer: DinosaurCore, candidate: Node3D) -> bool:
-	if not observer._valid(candidate) or candidate == observer or observer.data.timid or same_pack(observer, candidate):
+	if not observer._valid(candidate) or candidate == observer or same_pack(observer, candidate):
 		return false
 	if candidate is PlayerController:
-		return observer.data.diet != DinosaurData.Diet.HERBIVORE or observer.data.territorial
-	if not candidate is DinosaurCore:
-		return false
-	if observer.data.diet == DinosaurData.Diet.HERBIVORE:
-		return observer.data.territorial and is_predator(candidate)
-	return is_predator(candidate) or candidate.data.territorial
+		return profile_can_defend(observer.data, null, true)
+	return candidate is DinosaurCore and profile_can_defend(observer.data, candidate.data)
 
 static func can_scavenge(observer: DinosaurCore, candidate: Node3D) -> bool:
 	if observer.data.diet == DinosaurData.Diet.HERBIVORE or not observer.data.eats_meat or candidate == observer:
