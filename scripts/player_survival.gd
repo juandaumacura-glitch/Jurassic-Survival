@@ -22,7 +22,8 @@ func take_damage(amount: float, zone: StringName = &"torso") -> void:
     else:
         _bleed_time = 15.0
     if health <= 0.0:
-        _respawn()
+        _respawn()  # Ya emite survival_changed con el estado restaurado.
+        return
     survival_changed.emit()
 
 func take_contact_damage(amount: float, contact_point: Vector3) -> void:

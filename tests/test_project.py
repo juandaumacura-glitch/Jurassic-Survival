@@ -348,12 +348,17 @@ check("DeveloperWorkbench" not in (ROOT / "scenes/fase10.tscn").read_text(encodi
       "El banco de trabajo no debe cargarse en la partida normal")
 check('"dev_workbench_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
       "Falta regresión del banco de desarrollo")
+# Fase 10.2.4: la prueba de núcleo debe estar registrada y conservar UID.
+for rel in ("tests/core_stability_test.gd", "tests/core_stability_test.gd.uid"):
+    check((ROOT / rel).is_file(), f"Falta regresión de núcleo: {rel}")
+check('"core_stability_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
+      "Falta ejecutar regresión de núcleo")
 if errors:
     print("FALLO:")
     for error in errors:
         print(" -", error)
     sys.exit(1)
 
-print("OK: pruebas estáticas de Fase 10.2.3 y fases anteriores superadas.")
+print("OK: pruebas estáticas de Fase 10.2.4 y fases anteriores superadas.")
 print("NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.")
 

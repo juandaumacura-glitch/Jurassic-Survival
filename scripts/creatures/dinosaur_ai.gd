@@ -95,10 +95,12 @@ func _think(delta: float) -> void:
 				_pick_flee_point()
 			if _state_time > 6.0:
 				_calm_time = 12.0
-				perception.reset()
 				if dynamic_ai:
-					_target = null
+					_ai_clear_tracking()
+					ai_reason = "Recuperación tras huida"
 					ai_recover_time = maxf(ai_recover_time, 4.0)
+				else:
+					perception.reset()
 				_change(State.REST if dynamic_ai else State.WANDER)
 
 func _engage() -> void:

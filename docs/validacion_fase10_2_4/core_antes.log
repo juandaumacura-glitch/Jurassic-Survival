@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: user-data-aislado/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+FALLO Un actor vivo no permite comer su carne
+OK    Muerte crea una fuente de comida válida
+FALLO Cadáver: no crea carne con cantidades negativas
+FALLO Cadáver: rechaza NaN
+FALLO Cadáver: rechaza infinito
+OK    Cadáver: consumo positivo exacto
+OK    Cadáver agotado sale del grupo food
+OK    Cadáver agotado no reaparece como comida
+OK    Cadáver configurado sin carne se retira del grupo
+FALLO Carne física: no aumenta por solicitud negativa
+FALLO Carne física: infinito no agota el objeto
+FALLO Carne física: NaN rechazado
+OK    Carne física: consumo válido exacto
+OK    Carne física: agotamiento normal
+OK    Carne física: no se consume una segunda vez al salir
+OK    Carne configurada vacía se elimina sin bloquear alimentación
+OK    Agresor vivo válido conserva su memoria
+FALLO Agresor muerto se olvida inmediatamente
+FALLO Agresor convertido en aliado deja de ser represalia
+[JURASSIC][AI_LAB] Cazador: WANDER -> SEARCH | Nueva presa visible | HUNT
+FALLO Búsqueda de caza termina si el objetivo pasa a ser aliado
+[JURASSIC][AI_LAB] Cazador: SEARCH -> FLEE | Nueva presa visible | HUNT
+FALLO Huida limpia objetivo inválido y comida anterior
+[JURASSIC][AI_LAB] Cazador: FLEE -> REST | Nueva presa visible | DEFEND
+FALLO Fin de huida: reposo sin intención previa
+[JURASSIC][AI_LAB] Cazador: REST -> FLEE | Fatiga o heridas: retirada | NONE
+OK    Huida conserva diagnóstico específico de la retirada
+[JURASSIC][AI_LAB] Cazador: FLEE -> WANDER | Fatiga o heridas: retirada | NONE
+FALLO Llegada a destino reinicia progreso y fallos
+OK    Llegada conserva caché e intervalo de recálculo
+FALLO Nueva ruta no hereda histórico de la completada
+OK    Telemetría conecta solo un observador
+FALLO Observador ausente libera conexión
+ERROR: Signal 'state_changed' is already connected to given callable 'RefCounted(JurassicDevTelemetry)::_transition' in that object.
+   at: connect (core/object/object.cpp:1630)
+   GDScript backtrace (most recent call first):
+       [0] observe (res://scripts/development/dev_telemetry.gd:23)
+       [1] _run (res://tests/core_stability_test.gd:158)
+       [2] frames (res://tests/core_stability_test.gd:18)
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Fatiga o heridas: retirada | NONE
+OK    Reobservación: una única transición y sin conexión duplicada
+FALLO Daño letal notifica una vez y restaura estados
+OK    Daño no letal sigue notificando una vez
+OK    Escena libera actores y comida
+Fallos núcleo: 16

@@ -127,6 +127,15 @@ func _think_eat(delta: float) -> void:
 ## Comida para otros: solo cuando está muerto.
 
 func _eat_impl(amount: float) -> float:
+	# El contrato también protege llamadas directas, no solo la selección de IA.
+	if state != State.DEAD or not is_inside_tree() or is_queued_for_deletion() or not is_in_group("food"):
+		return 0.0
+	if not is_finite(amount) or amount <= 0.0:
+		return 0.0
+	if not is_finite(meat) or meat <= 0.0:
+		meat = 0.0
+		remove_from_group("food")
+		return 0.0
 	var taken := minf(amount, meat)
 	meat -= taken
 	if meat <= 0.0:

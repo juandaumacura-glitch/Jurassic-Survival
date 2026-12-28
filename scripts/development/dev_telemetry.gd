@@ -19,12 +19,20 @@ func observe(actors: Array[Node], delta: float, running: bool) -> void:
 		var id := actor.get_instance_id()
 		present[id] = true
 		if not tracks.has(id):
-			tracks[id] = {"position": actor.global_position, "goal": actor._destination, "stalled": 0.0, "state": actor.state, "blocked": false}
-			actor.state_changed.connect(_transition.bind(id, String(actor.name)))
+			var callback := _transition.bind(id, String(actor.name))
+			tracks[id] = {"position": actor.global_position, "goal": actor._destination, "stalled": 0.0, "state": actor.state, "blocked": false, "actor_name": String(actor.name)}
+			if not actor.state_changed.is_connected(callback):
+				actor.state_changed.connect(callback)
 		if running:
 			_sample_actor(actor, delta)
 	for id: int in tracks.keys():
 		if not present.has(id):
+			# El actor puede seguir vivo fuera de la muestra y regresar más tarde.
+			if is_instance_id_valid(id):
+				var actor := instance_from_id(id) as Dinosaur
+				var callback := _transition.bind(id, String(tracks[id]["actor_name"]))
+				if is_instance_valid(actor) and actor.state_changed.is_connected(callback):
+					actor.state_changed.disconnect(callback)
 			tracks.erase(id)
 	if running:
 		samples.append(Vector2(Performance.get_monitor(Performance.TIME_PROCESS), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0)

@@ -27,10 +27,14 @@ func _reset_navigation() -> void:
 	_stuck_time = 0.0
 	_stuck_origin = global_position
 	_detour_time = 0.0
+	_reset_route_progress()
+
+func _reset_route_progress() -> void:
 	nav_failures = 0
 	nav_progress_time = 0.0
 	nav_probe_left = 0.0
 	nav_best_remaining = INF
+	nav_progress_goal = _destination
 
 ## No perseguir indefinidamente una posición alta sin superficie
 ## navegable. Las pendientes/puentes conectados conservan su ruta.
@@ -102,7 +106,9 @@ func _move(delta: float) -> void:
 		if _distance_to(_destination) < 0.8:
 			_has_destination = false
 			if dynamic_ai:
-				nav_failures = 0
+				# La meta completada termina su historial, pero conserva el
+				# intervalo y la caché de rutas para no recalcular cada frame.
+				_reset_route_progress()
 		elif _path_index >= _path.size():
 			# Ruta parcial o vacía: solo contabiliza cuando se ha solicitado
 			# otra ruta, no cuando espera el siguiente intervalo.

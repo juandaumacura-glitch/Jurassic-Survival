@@ -1,5 +1,7 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.3 — Banco propio de desarrollo.** Base 10.2.2 conservada; nueva versión pendiente de confirmación manual del jugador.
+**Fase 10.2.4 — Consolidación del núcleo.** Base 10.2.3 conservada; pendiente confirmación manual en Windows.
+- Corrige casos reproducibles de alimentación inválida, memoria de represalia, huida y recuperación, progreso residual de navegación, conexiones duplicadas de telemetría y notificación de respawn. Nueva suite de núcleo: 32 comprobaciones. Ver FASE_10_2_4_NOTAS.md y docs/AUDITORIA_FASE_10_2_4.md.
+- Se conserva sin cambios la escena principal, los recursos de especies, la interfaz, el balance oficial y las físicas de agarre.
 - Escenas de desarrollo independientes: `scenes/fase10_dev_lab.tscn` y `scenes/fase10_dev_island.tscn`, F1 para el banco de trabajo. F5 conserva la isla normal.
 - Editor de copias de perfiles, matriz de relaciones, inspector de IA, historial acotado, alertas pasivas de bloqueo, monitor de rendimiento, runner QA e inventario de recursos. Ver FASE_10_2_3_NOTAS.md.
 - Godot 4.8 Stable, Vulkan Forward+, GDScript; sin plugins nuevos.

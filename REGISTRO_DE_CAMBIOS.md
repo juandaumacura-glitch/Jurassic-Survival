@@ -64,3 +64,11 @@
 - `project.godot`: declara explícitamente la ruta del registro, que antes dependía del valor predeterminado del motor.
 - `tests/dev_workbench_test.gd` y UID, `tests/run_qa.py`, catálogo PowerShell y pruebas estáticas actualizados. `tools/audit_assets.py`: inventario de recursos externos.
 - Notas, auditoría y documentación de flujo; ningún recurso original modificado ni ningún archivo eliminado.
+
+## 10.2.4 — Consolidación del núcleo
+- `dinosaur_ecology.gd`, `objects/meat.gd`: validez de las fuentes y cantidades consumidas, agotamiento normal sin carne negativa o infinita.
+- `ai/dynamic_targeting.gd`, `dinosaur_health.gd`, `dinosaur_ai.gd`: memoria de agresor vigente, protección de aliados durante búsqueda y limpieza al iniciar/terminar huida. La capa de vida delega en un método de IA, no depende de sus variables privadas.
+- `dinosaur_movement.gd`: reinicio de progreso al completar ruta, conservando caché e intervalo.
+- `development/dev_telemetry.gd`: desconecta señales de actores que dejan la muestra, sin conservar referencias a actores ni callables auto-referentes.
+- `player_survival.gd`: una sola notificación para el daño letal/respawn.
+- `tests/core_stability_test.gd` y .uid, runners globales y grupo nucleo, validación estática y documentos de auditoría. Se conserva todo archivo existente; ninguna escena, ficha, recurso de audio/visual o ajuste de project.godot fue modificado.

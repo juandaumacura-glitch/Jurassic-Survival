@@ -1,0 +1,180 @@
+{
+  "godot": "4.8.stable.official.6b1d9928d",
+  "passed": true,
+  "checks": [
+    {
+      "name": "import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 12.48
+    },
+    {
+      "name": "static",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.13
+    },
+    {
+      "name": "script_validation_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.64
+    },
+    {
+      "name": "diagnostics_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.87
+    },
+    {
+      "name": "runtime_smoke_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.7
+    },
+    {
+      "name": "dinosaur_loading_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 17.17
+    },
+    {
+      "name": "arm_physics_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.54
+    },
+    {
+      "name": "weapons_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 3.7
+    },
+    {
+      "name": "dinosaur_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 68.63
+    },
+    {
+      "name": "ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 96.58
+    },
+    {
+      "name": "locomotion_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 6.91
+    },
+    {
+      "name": "ecology_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 26.6
+    },
+    {
+      "name": "equipment_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.24
+    },
+    {
+      "name": "injury_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.35
+    },
+    {
+      "name": "island_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 37.8
+    },
+    {
+      "name": "swimming_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 6.73
+    },
+    {
+      "name": "species_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.39
+    },
+    {
+      "name": "lab_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.57
+    },
+    {
+      "name": "audit_regression_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.43
+    },
+    {
+      "name": "audit_stress_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 59.61
+    },
+    {
+      "name": "survival_vitals_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "survival_integration_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 11.74
+    },
+    {
+      "name": "arm_lifecycle_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.75
+    },
+    {
+      "name": "survival_contact_regression_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.97
+    },
+    {
+      "name": "dynamic_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.91
+    },
+    {
+      "name": "dynamic_ecosystem_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 18.47
+    },
+    {
+      "name": "dynamic_defense_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.41
+    },
+    {
+      "name": "relations_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.96
+    },
+    {
+      "name": "dev_workbench_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 6.79
+    }
+  ]
+}

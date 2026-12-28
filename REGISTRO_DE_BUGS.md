@@ -62,3 +62,15 @@
 | Medio (preventivo) | Edición accidental de fichas compartidas, aplicación sin reinicializar sentidos/personalidad, sobrescritura de recursos. | Copias profundas, validación, escenario controlado y borradores únicos fuera del proyecto. |
 | Medio (preventivo) | Actor recreado con ID obsoleto, panel con jugador activo o pausa persistente tras cerrar. | Seguimiento por ID, actualización de selección, suspensión temporal de entrada y restauración de pausa/ratón. |
 | Bajo (limitación) | Una alerta de bloqueo no equivale a error confirmado; métricas headless no representan Vulkan. | Sólo telemetría, historial acotado, ajuste y verificación gráfica pendientes. |
+
+## 10.2.4 — Consolidación del núcleo
+| Nivel | Hallazgo reproducido en la base | Corrección |
+|---|---|---|
+| Alto | API de alimento admite consumo sobre actor vivo y cantidades negativas/no finitas; puede crear o agotar carne de forma incoherente. | Validar estado/grupo/cantidad, conservar consumo y agotamiento normal. |
+| Medio | La represalia sigue apuntando a un cadáver o a un aliado. | Limpiar la referencia y el temporizador; conservar agresor válido. |
+| Medio | Una búsqueda de caza puede conservar un objetivo convertido en aliado. | Abandonar acción y limpiar referencias usando la relación existente. |
+| Medio | Huida sin objetivo válido y su final conservan intención, comida o temporizadores de otra acción. | Limpieza centralizada y diagnóstico de reposo. |
+| Medio | Una ruta completada hereda su progreso anterior en la siguiente. | Reiniciar el historial sin invalidar caché ni frecuencia de recálculo. |
+| Medio | Un actor reobservado provoca error al conectar una señal ya conectada. | Desconectar al salir y comprobar al volver. |
+| Bajo | Daño letal emite dos veces la señal de cambio tras respawn. | Una notificación tras restauración, sin cambiar daño ni reaparición. |
+| Alto (durante implementación) | Referencia temporal a campo de subclase desde la capa de salud no compilaba. | Se encapsula la preparación de huida en la capa propietaria y se comprueba el código final con el motor. |

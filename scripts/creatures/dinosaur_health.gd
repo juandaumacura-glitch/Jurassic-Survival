@@ -111,8 +111,8 @@ func _die() -> void:
 # --- Movimiento -------------------------------------------------------------
 
 func _flee_from_point(point: Vector3, announce: bool = true) -> void:
-	if dynamic_ai and state != State.FLEE and _valid(_target):
-		call("_ai_abandon", "Retirada por peligro", true)
+	if dynamic_ai and state != State.FLEE:
+		call("_ai_prepare_flee")
 	if announce and data.diet == DinosaurData.Diet.HERBIVORE and _distress_cooldown <= 0.0:
 		_broadcast_distress()
 	_flee_from = point

@@ -1,0 +1,48 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: user-data-aislado/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+OK    Un actor vivo no permite comer su carne
+OK    Muerte crea una fuente de comida válida
+OK    Cadáver: no crea carne con cantidades negativas
+OK    Cadáver: rechaza NaN
+OK    Cadáver: rechaza infinito
+OK    Cadáver: consumo positivo exacto
+OK    Cadáver agotado sale del grupo food
+OK    Cadáver agotado no reaparece como comida
+OK    Cadáver configurado sin carne se retira del grupo
+OK    Carne física: no aumenta por solicitud negativa
+OK    Carne física: infinito no agota el objeto
+OK    Carne física: NaN rechazado
+OK    Carne física: consumo válido exacto
+OK    Carne física: agotamiento normal
+OK    Carne física: no se consume una segunda vez al salir
+OK    Carne configurada vacía se elimina sin bloquear alimentación
+OK    Agresor vivo válido conserva su memoria
+OK    Agresor muerto se olvida inmediatamente
+OK    Agresor convertido en aliado deja de ser represalia
+[JURASSIC][AI_LAB] Cazador: WANDER -> SEARCH | Nueva presa visible | HUNT
+[JURASSIC][AI_LAB] Cazador: SEARCH -> WANDER | Búsqueda: objetivo ahora es aliado | NONE
+OK    Búsqueda de caza termina si el objetivo pasa a ser aliado
+[JURASSIC][AI_LAB] Cazador: WANDER -> SEARCH | Búsqueda: objetivo ahora es aliado | NONE
+[JURASSIC][AI_LAB] Cazador: SEARCH -> FLEE | Retirada por peligro | NONE
+OK    Huida limpia objetivo inválido y comida anterior
+[JURASSIC][AI_LAB] Cazador: FLEE -> REST | Recuperación tras huida | NONE
+OK    Fin de huida: reposo sin intención previa
+[JURASSIC][AI_LAB] Cazador: REST -> FLEE | Fatiga o heridas: retirada | NONE
+OK    Huida conserva diagnóstico específico de la retirada
+[JURASSIC][AI_LAB] Cazador: FLEE -> WANDER | Fatiga o heridas: retirada | NONE
+OK    Llegada a destino reinicia progreso y fallos
+OK    Llegada conserva caché e intervalo de recálculo
+OK    Nueva ruta no hereda histórico de la completada
+OK    Telemetría conecta solo un observador
+OK    Observador ausente libera conexión
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Fatiga o heridas: retirada | NONE
+OK    Reobservación: una única transición y sin conexión duplicada
+OK    Daño letal notifica una vez y restaura estados
+OK    Daño no letal sigue notificando una vez
+OK    Escena libera actores y comida
+Fallos núcleo: 0

@@ -1,5 +1,10 @@
-# Jurassic Survival — Fase 10.2.3: Herramientas propias de desarrollo
+# Jurassic Survival — Fase 10.2.4: Consolidación del núcleo
 Proyecto 3D original de supervivencia y exploración, inspirado en la filosofía de los juegos de dinosaurios de finales de los noventa. Godot **4.8**, Windows 10/11, renderizador Forward+ (Vulkan).
+
+## Actualización 10.2.4 — Consolidación del núcleo
+- Correcciones pequeñas comprobadas antes y después: comida, memoria de agresores, transición huida/reposo, navegación, señales de telemetría y respawn.
+- Nueva suite `python tests/run_qa.py --godot godot --group nucleo`, incluida en todas las regresiones.
+- No se añaden plugins, gráficos, especies ni mecánicas. [Notas](FASE_10_2_4_NOTAS.md) y [auditoría](docs/AUDITORIA_FASE_10_2_4.md).
 
 ## Actualización 10.2.3 — Herramientas propias
 - F5: partida normal sin herramientas. F6 en `scenes/fase10_dev_lab.tscn`: patio de pruebas. F6 en `scenes/fase10_dev_island.tscn`: monitor de la isla.

@@ -31,8 +31,9 @@ func _tick_dynamic(delta: float) -> void:
 	ai_commit_time = maxf(0.0, ai_commit_time - delta)
 	ai_ignore_time = maxf(0.0, ai_ignore_time - delta)
 	ai_defense_time = maxf(0.0, ai_defense_time - delta)
-	if ai_defense_time <= 0.0:
+	if ai_defense_time <= 0.0 or not _valid(ai_attacker) or DinosaurRelations.same_pack(self, ai_attacker):
 		ai_attacker = null
+		ai_defense_time = 0.0
 	ai_recover_time = maxf(0.0, ai_recover_time - delta)
 	if ai_search_active:
 		ai_search_elapsed += delta
@@ -97,6 +98,17 @@ func _ai_abandon(reason: String, recover: bool = false) -> void:
 		# No reiniciar inmediatamente el mismo estímulo sin una nueva pista.
 		_calm_time = maxf(_calm_time, 2.0)
 	_rest_time = maxf(_rest_time, 1.0)
+
+## Transición desde la capa de vida, sin que ésta dependa de campos de IA.
+func _ai_prepare_flee() -> void:
+	if _valid(_target):
+		_ai_abandon("Retirada por peligro", true)
+	else:
+		# Incluso una presa retirada o muerta puede dejar memoria de caza.
+		_ai_clear_tracking()
+		# Conserva una causa específica si la decisión acaba de retirarse.
+		if state != State.REST or ai_recover_time <= 0.0:
+			ai_reason = "Retirada por peligro"
 
 func _ai_track(candidate: Node3D, score: float, reason: String) -> void:
 	var next_intent := _ai_kind(candidate)
@@ -298,9 +310,13 @@ func _ai_guard() -> bool:
 		else:
 			_ai_abandon("Objetivo de caza fuera de alcance")
 		return true
-	if state == State.SEARCH and ai_intent == Utility.Intent.HUNT and (not _valid(_target) or hunger < data.hungry_at * 0.65):
-		_ai_abandon("Búsqueda: presa inválida o saciedad")
-		return true
+	if state == State.SEARCH and ai_intent == Utility.Intent.HUNT:
+		if not _valid(_target) or hunger < data.hungry_at * 0.65:
+			_ai_abandon("Búsqueda: presa inválida o saciedad")
+			return true
+		if DinosaurRelations.same_pack(self, _target):
+			_ai_abandon("Búsqueda: objetivo ahora es aliado")
+			return true
 	if state == State.INVESTIGATE and _state_time >= data.search_duration:
 		_ai_abandon("Investigación agotada")
 		return true
