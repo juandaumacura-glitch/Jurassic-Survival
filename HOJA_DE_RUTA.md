@@ -1,0 +1,14 @@
+# Hoja de ruta
+- 9.1.3: auditoría de estabilidad, confirmada por el usuario.
+- 10.1: supervivencia minimalista, alimentos que curan, heridas y laboratorio.
+- 10.1.1: correcciones del agarre y ciclo de vida de objetos.
+- 10.1.2: lesiones curadas al recuperar salud y contactos de consumibles; confirmada funcional por el usuario.
+- 10.2: IA dinámica, memoria, personalidad, caza/combate, territorialidad, manadas y laboratorio de IA. Confirmada funcional por el usuario.
+- 10.2.1: defensa frente a intrusos distinta de caza, estabilidad de transiciones y recuperación ante rutas bloqueadas. Pendiente confirmación manual de la nueva versión.
+- 10.2.2: identidad ecológica, clasificación de relaciones, daño con fuente, carroña visible, cobertura y validación estricta. Pendiente confirmación manual.
+- Propuesta 10.3: cuerpo y animaciones del jugador.
+- Propuesta 10.4: locomoción esquelética avanzada de dinosaurios.
+- Propuesta 10.5: olfato, viento y rastros ambientales.
+- Propuesta 10.6: audio ambiental e inteligencia sonora.
+- Propuesta 10.7: guardado y persistencia.
+- Futuro: interacción avanzada, instalaciones, puzles y narrativa originales. Sin inventario grande, bases ni fabricación.

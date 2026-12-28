@@ -1,0 +1,55 @@
+# Registro de bugs 10.1
+| Nivel | Hallazgo | Resolución |
+|---|---|---|
+| Medio | Primera prueba de integración: el reposo no alcanzaba el umbral de resistencia durante deshidratación crítica. | Error de expectativa de la prueba, no del cálculo de supervivencia: el diseño reduce recuperación con necesidades bajas. Se separó el ensayo de recuperación lenta del de recuperación normal. Ambos pasan. |
+| Alto (riesgo preventivo) | Consumir el mismo recurso repetidamente o duplicar estado entre ejemplares. | Porciones por instancia, comprobación previa de efecto útil, decremento antes de aplicar efectos y eliminación diferida únicamente si procede. Verificado para los cuatro objetos. |
+| Alto (riesgo preventivo) | Estado inválido tras muerte dentro del agua o reset de consumibles. | Reutilización de respawn, limpieza de mano, supervivencia y sangre; pruebas repetidas de F12 y cierre. |
+| Medio (limitación) | La localización de daño es una aproximación geométrica, no colisión por hueso. | Pendiente rig humano real; el modelo actual ya permite distinguir piernas/brazo en la simulación. |
+| Bajo (limitación) | Mallas de suministros e indicador de salud provisionales. | Pendiente revisión visual en Windows y animaciones físicas de consumo. |
+
+## 10.1.1 — Errores reproducidos el 27/12/2026
+| Nivel | Hallazgo | Estado |
+|---|---|---|
+| Alto | `get_global_transform`: condición `!is_inside_tree()`; player_arm_grab.gd línea 62, desde player_arm_interaction.gd línea 53 en la versión 10.1. La lista de cuerpos soltados podía contener nodos vivos ya separados de la escena (por ejemplo F12 antes de su liberación diferida). | Corregido mediante comprobación de pertenencia al árbol y borrado pendiente ANTES de consultar posiciones, restaurando las excepciones de colisión. |
+| Alto | Al retirar un cuerpo mientras estaba agarrado, el resorte consultaba `global_position` y `get_gravity()` fuera del árbol. Reproducido además del error comunicado. | Corregido: se libera la mano, no se aplican fuerzas y se restaura la colisión. |
+| Medio (preventivo) | El soporte de espalda y la postura del brazo dependían también de `is_instance_valid` sin comprobar pertenencia al árbol. | Misma comprobación central y restauración física del equipo separado. |
+
+## 10.1.2 — Reportes del jugador (28/12/2026)
+| Nivel | Hallazgo | Resolución |
+|---|---|---|
+| Medio | Vida a 100, lesiones de piernas/ brazo aún presentes. | Reproducido: vida 100, pierna izquierda 0.3077, derecha 0.0769, brazo 0.0462, factor de movilidad 0.8677. La curación parcial reduce lesión y vida completa la elimina exactamente. |
+| Alto | Dinosaurios expulsados hacia atrás al acercarse a suministros en la mano. | Reproducido el contacto incorrecto de las cuatro cápsulas con los suministros en mano. No se reprodujo el extremo de desplazamiento largo de Windows en el ensayo previo headless. Se eliminó el contacto mutuo solo mientras se sujetan/solapan al soltar, y se anuló la herencia de velocidad de plataformas por dinosaurios. Pruebas finales de contacto y mordida real. |
+| Medio (preventivo) | Restaurar colisión durante solapamiento o conservar pares de cuerpos destruidos/reemplazados. | Excepciones gestionadas por par y propietario, restauración tras separar, limpieza al salir del árbol y nueva protección para dinosaurios recreados. |
+| Bajo | El HUD redondeaba 99.x a 100, dando impresión de recuperación total. | El 100 queda reservado a vida realmente completa y el anillo alcanza el extremo exacto. |
+
+## 10.2 — Riesgos y correcciones
+- Alto: prioridad fija del jugador y bloqueo de cambio de objetivo durante persecución. Nueva selección ponderada en la escena actual; prueba de cambio visible y al perder al jugador.
+- Alto: acecho y preparación de mordida consultaban la posición actual de un objetivo oculto. La nueva IA cancela la mordida y usa solo la última posición observada; prueba con pared.
+- Medio: memoria/estado compartidos al cambiar de objetivo. Reinicio de atención y camino; compromiso temporal y límite de persecución.
+- Medio: falta de criterio de saciedad, fatiga y amenaza dominante en la caza. Retirada y recuperación verificadas.
+- Medio: aviso de manada transfería objetivo directamente. En la nueva IA solo se investiga la posición comunicada.
+- Pendiente: validación manual en Windows; equilibrar dificultad y rendimiento, ampliar planificación de manada en futuras versiones.
+
+## 10.2.1 — Auditoría de IA
+| Nivel | Hallazgo | Corrección |
+|---|---|---|
+| Alto | La condición de caza humana se aplicaba asimismo al ataque territorial. | La defensa tiene elegibilidad independiente; mordida real de Triceratops con caza humana deshabilitada y alcance de caza reducido. |
+| Alto | Saciedad/cambio de objetivo podía conservar intención o preparación de ataque anterior. | Limpieza coherente y reevaluación de la intención con percepción actual; regresión de misma víctima HUNT a DEFEND y salida posterior. |
+| Alto | Ruta físicamente bloqueada podía alternar posiciones sin avanzar y pedir caminos repetidamente. | Muestreo de progreso respecto a ruta, límite de fallos, liberación de acción y objetivo. Reproducido y comprobado con obstáculos físicos bajos fuera de la malla previamente horneada. |
+| Medio | Investigación podía prolongarse por estímulos reiterados y defensa podía mantener una persecución innecesaria. | Presupuestos de acción, reglas de liberación y no seguir un intruso defensivo oculto. |
+| Medio | Falta de distinción visible entre amenaza territorial, caza y rivalidad. | Intención y motivo en F3/panel de laboratorio; escenarios controlados 9/0. |
+| Pendiente | Equilibrio por especie, sensación de locomoción y rendimiento en la configuración Windows del jugador. | Validación manual con F3, escenarios 9/0, 1/7/8 y observación de isla. |
+
+## 10.2.2 — Identidad ecológica y auditoría de variables
+| Nivel | Hallazgo | Resolución |
+|---|---|---|
+| Advertencia | Reporte de Godot: dynamic_targeting.gd:20, UNUSED_PRIVATE_CLASS_VARIABLE, _cover_goal. Reproducido elevando la advertencia a error antes de cargar el proyecto. | La propiedad pertenece al cálculo de cobertura del módulo ecológico; _clear_cover y _flank_with_cover encapsulan lectura, escritura y reinicio. No se silencia. |
+| Advertencia | Ternario de etiqueta del laboratorio mezclaba StringName y String bajo validación estricta INCOMPATIBLE_TERNARY. | Conversión explícita de nombre a String. |
+| Alto | Grupos de nodos erróneos podían causar una conversión de tipo no válida, incluido el controlador anterior del laboratorio. | La IA resuelve actores por clase y árbol activo; filtros de tipo en búsquedas y controlador de laboratorio. Reproducido insertando Node3D etiquetado como jugador/dinosaurio. |
+| Alto | Algunos receptores de daño perdían la identidad del emisor en el contrato de tres argumentos. | Nuevo contrato opcional apply_damage_from, cuerpo, hitboxes y pata. Fuentes no reconocidas no se atribuyen al jugador; visión necesaria para seleccionar agresor. |
+| Medio | Variable is_prey consideraba cualquier dinosaurio atacado como presa para alcance y preparación. | En IA dinámica solo se aplica el ajuste de caza si la intención es HUNT. |
+| Medio | Pausa de conflicto única podía sobrescribirse con otra víctima. | Registro de pausas independientes por ID, caducidad y limpieza; agresión nueva confirmada puede reactivar defensa. |
+| Medio | Descubrimiento de carroña por distancia, aunque oculta, o consumo de congéneres/compañeros. | Línea de visión, memoria breve, validación del cadáver y política por dieta/especie/manada. |
+| Medio | Huidizo daba prioridad al jugador frente a un depredador visible. | Ponderación de proximidad y peligro en IA dinámica; el comportamiento histórico se conserva. |
+| Medio | Distancia horizontal invadía espacio personal desde desniveles sin ruta alcanzable. | Percepción/distancia defensiva 3D y guardia de altura proyectada sobre navegación. |
+| Pendiente | El motor sigue usando cápsulas físicas y mallas procedurales; la visión no es un modelo anatómico exacto. | Validación de alturas, rutas y visibilidad simplificada; futura fase esquelética. |
