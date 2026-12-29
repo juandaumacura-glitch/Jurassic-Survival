@@ -11,7 +11,7 @@ func check(condition: bool, message: String) -> void:
 		failures += 1
 
 func _run() -> void:
-	var packed := load("res://scenes/fase9_lab.tscn") as PackedScene
+	var packed := load("res://tests/fixtures/ecosystem_swimming.tscn") as PackedScene
 	check(packed != null, "la escena independiente de laboratorio se puede cargar")
 	if packed == null:
 		quit(1)

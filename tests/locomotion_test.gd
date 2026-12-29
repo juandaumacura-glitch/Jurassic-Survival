@@ -27,7 +27,7 @@ func until(condition: Callable, n: int) -> bool:
 func setup() -> void:
 	if main != null:
 		main.free()
-	main = (load("res://scenes/fase7.tscn") as PackedScene).instantiate()
+	main = (load("res://tests/fixtures/ecology_equipment.tscn") as PackedScene).instantiate()
 	for id in ["Raptor1", "Raptor2", "Herbivoro", "PracticeRaptor"]:
 		main.get_node(id).free()
 	dino = main.get_node("Dinosaur")

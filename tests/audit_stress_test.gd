@@ -35,7 +35,7 @@ func verify_actors(player: PlayerController, count: int) -> bool:
 	return true
 
 func _run() -> void:
-	var lab := (load("res://scenes/fase9_lab.tscn") as PackedScene).instantiate() as Fase9Lab
+	var lab := (load("res://tests/fixtures/ecosystem_swimming.tscn") as PackedScene).instantiate() as Fase9Lab
 	root.add_child(lab)
 	await frames(20)
 	var valid := true
@@ -55,7 +55,7 @@ func _run() -> void:
 	lab.queue_free()
 	await frames(5)
 	check(get_nodes_in_group("dinosaurs").is_empty() and get_nodes_in_group("player").is_empty(), "al cerrar laboratorio no quedan actores registrados")
-	var island := (load("res://scenes/fase9.tscn") as PackedScene).instantiate() as IslandWorld
+	var island := (load("res://tests/fixtures/island_base.tscn") as PackedScene).instantiate() as IslandWorld
 	root.add_child(island)
 	await frames(20)
 	started = Time.get_ticks_msec()

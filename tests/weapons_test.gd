@@ -32,7 +32,7 @@ func _grab(arm: Node, camera: Camera3D, item: RigidBody3D) -> bool:
 
 
 func _run() -> void:
-	var main := (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	var main := (load("res://tests/fixtures/player_physics.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await _frames(90)
 

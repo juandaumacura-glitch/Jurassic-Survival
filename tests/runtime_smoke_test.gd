@@ -8,8 +8,8 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
-    var scene_resource := load("res://scenes/main.tscn") as PackedScene
-    assert(scene_resource != null, "No se pudo cargar scenes/main.tscn")
+    var scene_resource := load("res://tests/fixtures/player_physics.tscn") as PackedScene
+    assert(scene_resource != null, "No se pudo cargar tests/fixtures/player_physics.tscn")
 
     var main := scene_resource.instantiate()
     assert(main != null, "No se pudo instanciar la escena principal")

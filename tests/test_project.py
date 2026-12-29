@@ -41,10 +41,10 @@ if project.exists():
               f"Falta acción de entrada: {action}")
 
 required_files = (
-    "scenes/main.tscn", "scenes/player.tscn", "scripts/player_controller.gd",
-    "scripts/game_manager.gd", "scripts/interaction_probe.gd",
+    "tests/fixtures/player_physics.tscn", "scenes/player.tscn", "scripts/player_controller.gd",
+    "tests/fixtures/scripts/game_manager.gd",
     "scripts/player_arm_interaction.gd", "scripts/debug/diagnostics.gd",
-    "tests/runtime_smoke_test.gd", "tests/diagnostics_test.gd", "docs/GUIA_REGISTROS.md", "README.md"
+    "tests/runtime_smoke_test.gd", "tests/diagnostics_test.gd", "docs/guias/GUIA_REGISTROS.md", "README.md"
 )
 for rel in required_files:
     check((ROOT / rel).is_file(), f"Falta archivo: {rel}")
@@ -98,13 +98,13 @@ for token in (
 ):
     check(token in scene, f"Escena del jugador sin nodo: {token}")
 
-main = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
+main = (ROOT / "tests/fixtures/player_physics.tscn").read_text(encoding="utf-8")
 check('name="TestCube" type="RigidBody3D"' in main,
       "Falta el RigidBody3D de prueba para el agarre")
 check('E: agarrar/soltar' in main and 'G: lanzar' in main,
       "La señalización de controles de Fase 7 está incompleta")
 
-for rel in ("scripts/creatures/dinosaur_locomotion.gd", "scripts/world/phase7_lab.gd", "scenes/fase7.tscn", "tests/locomotion_test.gd"):
+for rel in ("scripts/creatures/dinosaur_locomotion.gd", "scripts/world/phase7_lab.gd", "tests/fixtures/ecology_equipment.tscn", "tests/locomotion_test.gd"):
     check((ROOT / rel).is_file(), f"Falta archivo de Fase 7: {rel}")
 
 for rel in ("tests/equipment_test.gd", "tests/injury_test.gd", "scenes/weapons/pulse_compact.tscn",
@@ -113,11 +113,11 @@ for rel in ("tests/equipment_test.gd", "tests/injury_test.gd", "scenes/weapons/p
 for sound in ("pulse", "heavy", "compact", "swing", "impact", "empty", "equip"):
     check((ROOT / f"audio/sfx/{sound}.wav").is_file(), f"Falta efecto de sonido {sound}")
 
-for rel in ("scenes/fase8.tscn", "scenes/fase9.tscn", "scripts/world/island.gd", "scripts/world/island_terrain.gd",
+for rel in ("tests/fixtures/island_base.tscn", "scripts/world/island.gd", "scripts/world/island_terrain.gd",
             "scripts/world/island_foliage.gd", "scripts/world/island_map.gd",
             "shaders/island_ground.gdshader", "shaders/island_water.gdshader", "tests/island_test.gd",
-            "tests/swimming_test.gd", "tests/species_ai_test.gd", "scenes/fase9_lab.tscn",
-            "scripts/world/fase9_lab.gd", "scripts/world/lab_water_area.gd", "tests/lab_test.gd"):
+            "tests/swimming_test.gd", "tests/species_ai_test.gd", "tests/fixtures/ecosystem_swimming.tscn",
+            "tests/fixtures/scripts/fase9_lab.gd", "scripts/world/lab_water_area.gd", "tests/lab_test.gd"):
     check((ROOT / rel).is_file(), f"Falta archivo Fase 9: {rel}")
 
 # Evita reintroducir identificadores que Godot 4.8 marca como shadowing.
@@ -202,7 +202,7 @@ thin_scripts = {
     "scripts/player_controller.gd": 90,
     "scripts/player_arm_interaction.gd": 90,
     "scripts/world/island.gd": 60,
-    "scripts/world/fase9_lab.gd": 40,
+    "tests/fixtures/scripts/fase9_lab.gd": 40,
 }
 for rel, maximum in thin_scripts.items():
     script_path = ROOT / rel
@@ -269,7 +269,7 @@ expected_entrypoints = {
     "scripts/player_controller.gd": 'extends "res://scripts/player_movement.gd"',
     "scripts/player_arm_interaction.gd": 'extends "res://scripts/player_arm_visuals.gd"',
     "scripts/world/island.gd": 'extends "res://scripts/world/island_runtime.gd"',
-    "scripts/world/fase9_lab.gd": 'extends "res://scripts/world/fase9_lab_interface.gd"',
+    "tests/fixtures/scripts/fase9_lab.gd": 'extends "res://scripts/world/fase9_lab_interface.gd"',
 }
 for rel, declaration in expected_entrypoints.items():
     path = ROOT / rel

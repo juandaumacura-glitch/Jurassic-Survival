@@ -18,7 +18,7 @@ func frames(n: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	main = (load("res://tests/fixtures/player_physics.tscn") as PackedScene).instantiate()
 	player = main.get_node("Player")
 	dino = main.get_node("Dinosaur")
 	player.position = Vector3(35, 0.05, 35)

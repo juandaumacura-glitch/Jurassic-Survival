@@ -39,7 +39,7 @@ func _until(condition: Callable, limit: int) -> bool:
 func _setup(player_pos: Vector3, a: Vector3, b: Vector3, c: Vector3) -> void:
 	if main != null:
 		main.free()
-	main = (load("res://scenes/fase6.tscn") as PackedScene).instantiate()
+	main = (load("res://tests/fixtures/basic_ai.tscn") as PackedScene).instantiate()
 	main.get_node("Dinosaur").free()
 	player = main.get_node("Player")
 	r1 = main.get_node("Raptor1")

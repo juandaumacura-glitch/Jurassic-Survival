@@ -15,7 +15,7 @@ func frames(count: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	var lab := (load("res://scenes/fase9_lab.tscn") as PackedScene).instantiate() as Fase9Lab
+	var lab := (load("res://tests/fixtures/ecosystem_swimming.tscn") as PackedScene).instantiate() as Fase9Lab
 	root.add_child(lab)
 	await frames(10)
 	var victim := lab.test_dinosaurs[0]

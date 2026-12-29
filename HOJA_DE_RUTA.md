@@ -10,6 +10,7 @@
 - 10.2.4: núcleo estable, correcciones reproducidas de consumo, memoria, huida, navegación y señales. Pendiente revisión manual.
 - 10.2.4.1: corrección puntual de amenaza y represalia defensiva, reportada por el usuario. Pendiente confirmación jugable.
 - 10.2.4.2: corrección reproducida con equipo virtual de jugador, respuesta acotada ante agresión más allá de aviso. Pendiente confirmación manual.
+- Mantenimiento previo a 10.2.5: ordenar escenarios de pruebas y documentación, preservar historial y validar regresiones; sin alterar la jugabilidad.
 - Propuesta 10.2.5: estabilidad de IA, arbitraje, percepción y transiciones.
 - Propuesta 10.2.6: coherencia del jugador, agua, agarre y colisiones.
 - Propuesta 10.2.7: optimización inteligente basada en mediciones (sin degradar IA).

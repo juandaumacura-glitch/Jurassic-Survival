@@ -16,7 +16,7 @@ func frames(count: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	island = (load("res://scenes/fase9.tscn") as PackedScene).instantiate() as IslandWorld
+	island = (load("res://tests/fixtures/island_base.tscn") as PackedScene).instantiate() as IslandWorld
 	root.add_child(island)
 	await frames(30)
 	var player := island.player

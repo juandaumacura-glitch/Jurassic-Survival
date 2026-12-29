@@ -13,7 +13,7 @@ func frames(n:int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	island=(load("res://scenes/fase8.tscn") as PackedScene).instantiate() as IslandWorld
+	island=(load("res://tests/fixtures/island_base.tscn") as PackedScene).instantiate() as IslandWorld
 	root.add_child(island)
 	await frames(30)
 	var terrain:=island.terrain
@@ -126,7 +126,7 @@ func _run() -> void:
 	var sample_height:float=terrain.height_at(-20,17)
 	await process_frame
 	island.free()
-	island=(load("res://scenes/fase8.tscn") as PackedScene).instantiate() as IslandWorld
+	island=(load("res://tests/fixtures/island_base.tscn") as PackedScene).instantiate() as IslandWorld
 	island.vegetation_density=0.55
 	root.add_child(island)
 	await frames(15)

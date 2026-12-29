@@ -5,7 +5,7 @@
 - Mundo: scripts/world/island_survival.gd, fase10_survival_lab.gd, scenes/fase10.tscn, scenes/fase10_survival_lab.tscn; cuatro escenas físicas en scenes/items/ y cuatro fichas en resources/consumables/.
 - project.godot: escena principal nueva; renderer, versión, autoload y acciones previas conservados.
 - Pruebas: survival_vitals_test.gd, survival_integration_test.gd, test_project.py, run_all.ps1. UID nuevos generados por Godot, UID existentes conservados.
-- Información: FASE_10_1_NOTAS.md, ESTADO_ACTUAL.md, HOJA_DE_RUTA.md, REGISTRO_DE_BUGS.md, docs/AUDITORIA_FASE_10_1.md, README actualizado.
+- Información: docs/historial/fase_10/FASE_10_1_NOTAS.md, ESTADO_ACTUAL.md, HOJA_DE_RUTA.md, REGISTRO_DE_BUGS.md, docs/auditorias/AUDITORIA_FASE_10_1.md, README actualizado.
 
 ## 10.1.1 — Parche de estabilidad
 - scripts/player_arm_grab.gd: comprobación centralizada de nodos activos, limpieza de referencias y excepciones de colisión para cuerpos retirados o pendientes de borrado.
@@ -87,3 +87,11 @@
 - `dinosaur_debug.gd`: F3 muestra identidad del agresor, memoria y límite; los motivos distinguen preparación de enfriamiento.
 - Nueva suite `retaliation_gameplay_test.gd` y UID; integrada en los runners y validación estática. Opera sobre escenas y recursos originales del juego. No se modifica el equipo, el balance de las especies ni los ajustes del proyecto.
 - Se preserva sin cambios el commit del usuario cf12158fd9c0356470a5dd1ed462082752f7f636 (espera de navegación en injury_test.gd).
+
+## Mantenimiento previo a 10.2.5.1
+- Se elimina una escena duplicada (fase8.tscn) y el prototipo de interacción no referenciado con su UID; las pruebas utilizan los escenarios preservados.
+- Cinco escenas de regresión, tres scripts exclusivos con sus UID y el perfil de herbívoro de pruebas se trasladan a tests/fixtures/; las referencias y comprobaciones estáticas se ajustan sin cambiar sus expectativas.
+- Se retiran 191 registros antiguos de main, disponibles en el respaldo backup/pre-limpieza-10.2.5. Se mantienen cuatro logs recientes y todos los resúmenes; se organizan notas, guías y auditorías.
+- No se modifican project.godot, escenas actuales, perfiles oficiales, lógica de IA, físicas, recursos de juego ni la imagen del mapa.
+
+- Validación posterior a la limpieza: Godot 4.8, 32/32 comprobaciones QA y 97 scripts válidos, 42 categorías de advertencia comprobadas. [Auditoría](docs/auditorias/AUDITORIA_LIMPIEZA_10_2_5.md).

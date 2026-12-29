@@ -15,7 +15,7 @@ func frames(n: int) -> void:
 		await physics_frame
 
 func _run() -> void:
-	var main := (load("res://scenes/fase7.tscn") as PackedScene).instantiate()
+	var main := (load("res://tests/fixtures/ecology_equipment.tscn") as PackedScene).instantiate()
 	var a: Dinosaur = main.get_node("Raptor1")
 	var b: Dinosaur = main.get_node("Raptor2")
 	var c: Dinosaur = main.get_node("PracticeRaptor")

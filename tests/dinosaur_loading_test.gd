@@ -43,7 +43,7 @@ func _run() -> void:
 	dinosaur.queue_free()
 	await process_frame
 
-	var island_scene := load("res://scenes/fase9.tscn") as PackedScene
+	var island_scene := load("res://tests/fixtures/island_base.tscn") as PackedScene
 	check(island_scene != null, "escena Isla Bruma carga")
 	if island_scene != null:
 		var island := island_scene.instantiate() as IslandWorld

@@ -38,7 +38,7 @@ func _state() -> String:
 func _setup(dino_pos: Vector3, yaw: float, player_pos: Vector3) -> void:
 	if main != null:
 		main.free()
-	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	main = (load("res://tests/fixtures/player_physics.tscn") as PackedScene).instantiate()
 	player = main.get_node("Player")
 	dino = main.get_node("Dinosaur")
 	player.position = player_pos

@@ -26,7 +26,7 @@ func grab(item: RigidBody3D) -> bool:
 	return arm.try_grab_object() and arm.held_body == item
 
 func _run() -> void:
-	main = (load("res://scenes/fase7.tscn") as PackedScene).instantiate()
+	main = (load("res://tests/fixtures/ecology_equipment.tscn") as PackedScene).instantiate()
 	player = main.get_node("Player")
 	var a: Dinosaur = main.get_node("Raptor1")
 	var b: Dinosaur = main.get_node("Raptor2")

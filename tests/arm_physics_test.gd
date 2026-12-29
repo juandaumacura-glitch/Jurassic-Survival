@@ -34,7 +34,7 @@ func _make_body(mass: float, pos: Vector3) -> RigidBody3D:
 
 
 func _run() -> void:
-	var main := (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	var main := (load("res://tests/fixtures/player_physics.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await _frames(60)
 

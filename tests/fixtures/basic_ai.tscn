@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tests/fixtures/player_physics.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/creatures/dinosaur.tscn" id="2"]
+[ext_resource type="Resource" path="res://resources/dinosaurs/raptor.tres" id="3"]
+[ext_resource type="Resource" path="res://tests/fixtures/resources/herbivoro.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/objects/meat.tscn" id="5"]
+
+[node name="Main" instance=ExtResource("1")]
+
+[node name="Raptor1" parent="." instance=ExtResource("2")]
+position = Vector3(24, 0.05, -24)
+data = ExtResource("3")
+
+[node name="Raptor2" parent="." instance=ExtResource("2")]
+position = Vector3(28, 0.05, -18)
+data = ExtResource("3")
+
+[node name="Herbivoro" parent="." instance=ExtResource("2")]
+position = Vector3(-22, 0.05, -25)
+data = ExtResource("4")
+
+[node name="Meat" parent="." instance=ExtResource("5")]
+position = Vector3(-1.5, 1.0, 3.2)
