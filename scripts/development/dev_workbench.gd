@@ -83,7 +83,7 @@ func _build_panel() -> void:
 	inspector_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inspector_scroll.add_child(inspector_label)
 	var transitions := _tab(tabs, "Transiciones")
-	_button(transitions, "Limpiar historial", func() -> void: telemetry.history.clear(); _refresh_inspector())
+	_button(transitions, "Limpiar historial", func() -> void: telemetry.clear_history(); _refresh_inspector())
 	history_label = RichTextLabel.new()
 	history_label.scroll_following = true
 	history_label.size_flags_vertical = Control.SIZE_EXPAND_FILL

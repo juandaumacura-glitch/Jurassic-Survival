@@ -68,6 +68,23 @@ func _run() -> void:
 	actor._has_destination = false
 	panel.telemetry.observe(get_nodes_in_group("dinosaurs"), 0.25, true)
 	check(not panel.telemetry.tracks[actor.get_instance_id()]["blocked"], "No marca actor sin ruta")
+	var counts: Dictionary = panel.telemetry.tracks[actor.get_instance_id()]["counts"]
+	check(counts["transitions"] >= 1 and counts["blocks"] == 1, "Cuenta transiciones y bloqueos una sola vez")
+	var warnings: int = counts["warnings"]
+	actor.ai_reason = "Motivo de prueba"
+	actor._change(Dinosaur.State.THREATEN)
+	panel.telemetry.observe(get_nodes_in_group("dinosaurs"), 0.25, true)
+	check(counts["warnings"] == warnings + 1 and panel.telemetry.history.back().contains("Motivo de prueba"), "Cuenta advertencias y guarda el motivo")
+	var health := actor.health
+	var healthy: float = DinosaurRiskAssessment.assess(actor, null)["score"]
+	actor.health = actor.max_health * 0.2
+	var hurt := DinosaurRiskAssessment.assess(actor, null)
+	check(hurt["score"] > healthy and hurt["score"] <= 100.0, "Las heridas suben el riesgo dentro de 0-100")
+	actor.health = health
+	var report := panel.telemetry.inspector(actor)
+	check(report.contains("Riesgo") and report.contains("Advertencias") and report.contains("Motivo de prueba"), "El inspector muestra riesgo, contadores y motivos")
+	panel.telemetry.clear_history()
+	check(panel.telemetry.history.is_empty() and panel.telemetry.tracks[actor.get_instance_id()]["counts"]["transitions"] == 0, "Limpiar reinicia historial y contadores")
 	for i in 130:
 		panel.telemetry._record(str(i))
 		panel.telemetry.observe(get_nodes_in_group("dinosaurs"), 0.25, true)

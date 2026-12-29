@@ -7,6 +7,10 @@ var history: Array[String] = []
 var tracks: Dictionary = {}
 var samples: Array[Vector2] = []
 var elapsed := 0.0
+const COUNTED_STATES := {
+	Dinosaur.State.ATTACK: "attacks", Dinosaur.State.THREATEN: "warnings",
+	Dinosaur.State.SEARCH: "searches", Dinosaur.State.FLEE: "flights",
+}
 
 func observe(actors: Array[Node], delta: float, running: bool) -> void:
 	if running:
@@ -20,7 +24,7 @@ func observe(actors: Array[Node], delta: float, running: bool) -> void:
 		present[id] = true
 		if not tracks.has(id):
 			var callback := _transition.bind(id, String(actor.name))
-			tracks[id] = {"position": actor.global_position, "goal": actor._destination, "stalled": 0.0, "state": actor.state, "blocked": false, "actor_name": String(actor.name)}
+			tracks[id] = {"position": actor.global_position, "goal": actor._destination, "stalled": 0.0, "state": actor.state, "blocked": false, "actor_name": String(actor.name), "counts": _new_counts(), "reasons": {}, "reason": actor.ai_reason, "target_id": _target_id(actor)}
 			if not actor.state_changed.is_connected(callback):
 				actor.state_changed.connect(callback)
 		if running:
@@ -40,8 +44,27 @@ func observe(actors: Array[Node], delta: float, running: bool) -> void:
 			samples.pop_front()
 
 func _transition(previous: Dinosaur.State, current: Dinosaur.State, id: int, actor_name: String) -> void:
-	if tracks.has(id):
-		_record("%s: %s → %s" % [actor_name, Dinosaur.State.keys()[previous], Dinosaur.State.keys()[current]])
+	if not tracks.has(id):
+		return
+	var counts: Dictionary = tracks[id]["counts"]
+	counts["transitions"] += 1
+	if COUNTED_STATES.has(current):
+		counts[COUNTED_STATES[current]] += 1
+	var actor := instance_from_id(id) as Dinosaur
+	var reason := actor.ai_reason if is_instance_valid(actor) else "—"
+	_record("%s: %s → %s (%s)" % [actor_name, Dinosaur.State.keys()[previous], Dinosaur.State.keys()[current], reason])
+
+func clear_history() -> void:
+	history.clear()
+	for track: Dictionary in tracks.values():
+		track["counts"] = _new_counts()
+		track["reasons"].clear()
+
+func _new_counts() -> Dictionary:
+	return {"transitions": 0, "attacks": 0, "warnings": 0, "searches": 0, "flights": 0, "targets": 0, "blocks": 0}
+
+func _target_id(actor: Dinosaur) -> int:
+	return actor._target.get_instance_id() if is_instance_valid(actor._target) else 0
 
 func _record(message: String) -> void:
 	history.append("%6.1fs  %s" % [elapsed, message])
@@ -63,8 +86,33 @@ func _sample_actor(actor: Dinosaur, delta: float) -> void:
 	var blocked := trying and (float(track["stalled"]) >= 3.0 or actor.nav_failures >= 3)
 	if blocked and not track["blocked"]:
 		_record("%s: posible bloqueo de navegación" % actor.name)
+		track["counts"]["blocks"] += 1
 	track["blocked"] = blocked
 	track["state"] = actor.state
+	if actor.ai_reason != track["reason"]:
+		track["reason"] = actor.ai_reason
+		track["reasons"][actor.ai_reason] = int(track["reasons"].get(actor.ai_reason, 0)) + 1
+	var target_id := _target_id(actor)
+	if target_id != track["target_id"]:
+		track["target_id"] = target_id
+		if target_id != 0:
+			track["counts"]["targets"] += 1
+
+func _diagnosis(actor: Dinosaur, target: Node3D, track: Dictionary) -> String:
+	var risk := DinosaurRiskAssessment.assess(actor, target)
+	var text := "\n\nRiesgo (solo diagnóstico): %.0f/100\nHeridas +%.0f | Rival +%.0f | Enemigos visibles: %d | Aliados visibles: %d | Comiendo: %s" % [
+		risk["score"], risk["wounds"], risk["rival"], risk["enemies"], risk["allies"], "Sí" if risk["eating"] else "No"]
+	if track.is_empty():
+		return text
+	var counts: Dictionary = track["counts"]
+	text += "\n\nTransiciones: %d | Ataques: %d | Advertencias: %d\nBúsquedas: %d | Huidas: %d | Objetivos nuevos: %d | Bloqueos: %d" % [
+		counts["transitions"], counts["attacks"], counts["warnings"], counts["searches"], counts["flights"], counts["targets"], counts["blocks"]]
+	var reasons: Dictionary = track["reasons"]
+	var names: Array = reasons.keys()
+	names.sort_custom(func(a: String, b: String) -> bool: return reasons[a] > reasons[b])
+	for reason: String in names.slice(0, 3):
+		text += "\n  %d× %s" % [reasons[reason], reason]
+	return text
 
 func inspector(actor: Dinosaur) -> String:
 	if not is_instance_valid(actor) or not actor.is_inside_tree() or actor.is_queued_for_deletion():
@@ -78,7 +126,7 @@ func inspector(actor: Dinosaur) -> String:
 		"Sí" if actor.perception.sees_target else "No", actor.perception.time_unseen, actor.hunger, actor.health, actor.max_health, actor.stamina,
 		actor.data.pack, actor.ai_role, Dinosaur.Balance.keys()[actor.balance], actor.ai_search_elapsed, actor.ai_pursuit_time,
 		"Activa" if actor._has_destination else "Sin destino", actor.nav_failures, float(track.get("stalled", 0.0)),
-		"POSIBLE BLOQUEO (diagnóstico, no corrección)" if track.get("blocked", false) else "Sin alerta de bloqueo"])
+		"POSIBLE BLOQUEO (diagnóstico, no corrección)" if track.get("blocked", false) else "Sin alerta de bloqueo"]) + _diagnosis(actor, target if actor._valid(target) else null, track)
 
 func performance() -> String:
 	var total := Vector2.ZERO
