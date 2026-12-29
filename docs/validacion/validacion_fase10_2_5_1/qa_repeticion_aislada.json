@@ -1,0 +1,24 @@
+{
+  "godot": "4.8.stable.official.6b1d9928d",
+  "passed": true,
+  "checks": [
+    {
+      "name": "import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 10.8
+    },
+    {
+      "name": "static",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.12
+    },
+    {
+      "name": "dinosaur_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 103.42
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 - 10.2.4.2: corrección reproducida con equipo virtual de jugador, respuesta acotada ante agresión más allá de aviso. Pendiente confirmación manual.
 - Mantenimiento previo a 10.2.5: ordenar escenarios de pruebas y documentación, preservar historial y validar regresiones; sin alterar la jugabilidad.
 - 10.2.5: estabilidad de IA, presupuesto continuo de caza, memoria de daño independiente, percepción actual, guardias de transiciones, retirada conservadora por riesgo. Pendiente confirmación manual.
+- 10.2.5.1: correcciones reproducidas de defensa, intrusos pasivos y rutas parciales/bloqueadas; flancos y consultas de navegación ajustados. Pendiente confirmación manual.
 - Propuesta 10.2.6: coherencia del jugador, agua, agarre y colisiones.
 - Propuesta 10.2.7: optimización inteligente basada en mediciones (sin degradar IA).
 - Propuesta 10.2.8: auditoría integral, estrés prolongado y pruebas gráficas.

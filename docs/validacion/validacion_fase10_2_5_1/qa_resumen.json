@@ -1,0 +1,210 @@
+{
+  "godot": "4.8.stable.official.6b1d9928d",
+  "passed": false,
+  "checks": [
+    {
+      "name": "import",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 12.0
+    },
+    {
+      "name": "static",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.15
+    },
+    {
+      "name": "script_validation_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 3.78
+    },
+    {
+      "name": "diagnostics_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.86
+    },
+    {
+      "name": "runtime_smoke_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.47
+    },
+    {
+      "name": "dinosaur_loading_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 12.81
+    },
+    {
+      "name": "arm_physics_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.72
+    },
+    {
+      "name": "weapons_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.77
+    },
+    {
+      "name": "dinosaur_test",
+      "passed": false,
+      "exit_code": 0,
+      "seconds": 88.47
+    },
+    {
+      "name": "ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 120.75
+    },
+    {
+      "name": "locomotion_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 9.59
+    },
+    {
+      "name": "ecology_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 26.77
+    },
+    {
+      "name": "equipment_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 3.2
+    },
+    {
+      "name": "injury_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.34
+    },
+    {
+      "name": "island_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 46.75
+    },
+    {
+      "name": "swimming_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 18.44
+    },
+    {
+      "name": "species_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 10.18
+    },
+    {
+      "name": "lab_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.39
+    },
+    {
+      "name": "audit_regression_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.84
+    },
+    {
+      "name": "audit_stress_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 95.18
+    },
+    {
+      "name": "survival_vitals_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.63
+    },
+    {
+      "name": "survival_integration_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 14.61
+    },
+    {
+      "name": "arm_lifecycle_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.09
+    },
+    {
+      "name": "survival_contact_regression_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.04
+    },
+    {
+      "name": "dynamic_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 6.04
+    },
+    {
+      "name": "dynamic_ecosystem_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 40.23
+    },
+    {
+      "name": "dynamic_defense_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 10.13
+    },
+    {
+      "name": "defensive_retaliation_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.35
+    },
+    {
+      "name": "retaliation_gameplay_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 5.31
+    },
+    {
+      "name": "relations_ai_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.94
+    },
+    {
+      "name": "dev_workbench_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.8
+    },
+    {
+      "name": "core_stability_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.75
+    },
+    {
+      "name": "ai_transition_stability_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.59
+    },
+    {
+      "name": "ai_encounter_recovery_test",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 8.76
+    }
+  ]
+}

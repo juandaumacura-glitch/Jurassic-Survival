@@ -18,6 +18,10 @@ var nav_progress_time := 0.0
 var nav_probe_left := 0.0
 var nav_best_remaining := INF
 var nav_progress_goal := Vector3.ZERO
+var _nav_goal_input := Vector3.ZERO
+var _nav_goal_projection := Vector3.ZERO
+var _nav_goal_map := RID()
+var _nav_goal_iteration := -1
 
 func _reset_navigation() -> void:
 	_has_destination = false
@@ -27,6 +31,7 @@ func _reset_navigation() -> void:
 	_stuck_time = 0.0
 	_stuck_origin = global_position
 	_detour_time = 0.0
+	_nav_goal_iteration = -1
 	_reset_route_progress()
 
 func _reset_route_progress() -> void:
@@ -51,9 +56,18 @@ func _can_approach_elevation(candidate: Node3D) -> bool:
 
 func _go_to(point: Vector3) -> void:
 	var map := get_world_3d().navigation_map
-	if NavigationServer3D.map_get_iteration_id(map) == 0:
+	var iteration := NavigationServer3D.map_get_iteration_id(map)
+	if iteration == 0:
 		return
-	var reachable := NavigationServer3D.map_get_closest_point(map, point)
+	var reachable: Vector3
+	if dynamic_ai and _nav_goal_map == map and _nav_goal_iteration == iteration and _nav_goal_input.distance_squared_to(point) < 0.25:
+		reachable = _nav_goal_projection
+	else:
+		reachable = NavigationServer3D.map_get_closest_point(map, point)
+		_nav_goal_input = point
+		_nav_goal_projection = reachable
+		_nav_goal_map = map
+		_nav_goal_iteration = iteration
 	if _has_destination and reachable.distance_to(_destination) < 0.75:
 		return
 	var was_moving := _has_destination
@@ -101,6 +115,11 @@ func _move(delta: float) -> void:
 			_path = NavigationServer3D.map_get_path(
 					get_world_3d().navigation_map, global_position, _destination, true)
 			_path_index = 0
+			# El servidor puede devolver una ruta parcial válida. Si ni
+			# su extremo permite el contacto y la meta es el blanco real,
+			# no recorrerla tres veces solo para descubrir el mismo corte.
+			if dynamic_ai and _partial_target_route():
+				_path.clear()
 		while _path_index < _path.size() and _distance_to(_path[_path_index]) < 0.6:
 			_path_index += 1
 		if _distance_to(_destination) < 0.8:
@@ -154,6 +173,18 @@ func _move(delta: float) -> void:
 	_check_stuck(delta, desired != Vector3.ZERO and (not dynamic_ai or speed > 0.1))
 	if dynamic_ai and desired != Vector3.ZERO and speed > 0.1:
 		_check_navigation_progress(delta)
+
+func _partial_target_route() -> bool:
+	if state not in [State.ATTACK, State.STALK] or _path.is_empty() or not perception.sees_target or not _valid(_target):
+		return false
+	var target_point := _target.global_position
+	# No penalizar un punto lateral de cobertura/manada con esta regla.
+	if _destination.distance_squared_to(target_point) > 2.25:
+		return false
+	var endpoint := _path[-1]
+	var reach := bite_range + (0.8 if data.attack_style == DinosaurData.AttackStyle.TAIL_SWING else 0.6)
+	return endpoint.distance_to(_destination) > 1.0 \
+		and (endpoint.distance_to(target_point) > reach + 0.35 or absf(endpoint.y - target_point.y) > 1.8)
 
 func _check_stuck(delta: float, wants_to_move: bool) -> void:
 	if not wants_to_move:

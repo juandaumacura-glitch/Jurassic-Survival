@@ -105,3 +105,13 @@
 - ai/risk_assessment.gd y development/dev_telemetry.gd: riesgo visible; solo al considerar una presa, umbral 70–88 según cautela; conserva pesos y actualiza etiqueta.
 - tests/ai_transition_stability_test.gd y UID, runners QA y PowerShell, validación estática. Se mantienen escenas, perfiles, proyecto, recursos, controles, físicas y regresiones anteriores.
 - Validación final Godot 4.8: 33/33 QA, 23/23 transiciones, 99 scripts válidos y 42 categorías de advertencias comprobadas. [Auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5.md).
+
+
+## 10.2.5.1 — Encuentros defensivos y navegación
+- ai/encounter_tracking.gd separa relojes, transiciones y memoria de la selección; ai/dynamic_targeting.gd conserva arbitraje y riesgo.
+- ai/encounter_memory.gd: dos memorias locales acotadas (avisos y rutas); no retienen nodos.
+- ai/defense_behavior.gd y defensive_policy.gd: aviso pasivo breve, separación, respuesta al agresor visible con plazo único y pausa ante conflicto agotado.
+- ai/transition_guard.gd, dinosaur_movement.gd y dinosaur_targeting.gd: recordar rutas imposibles, detectar camino parcial al objetivo visible, reutilizar proyecciones, no reincidir por avisos de manada.
+- dinosaur_ecology.gd y dinosaur_ai.gd: calcular lado de flanco en la actualización existente de manada y reducir el desplazamiento lateral cerca de contacto.
+- dinosaur_debug.gd: información del plazo de respuesta defensiva en F3. Nueva suite ai_encounter_recovery_test.gd integrada en los runners de Windows y Python; UID generados por Godot.
+- Escenas, perfiles, física del jugador, audio, recursos, controles y UID previos conservados. Ver notas y auditoría de fase.

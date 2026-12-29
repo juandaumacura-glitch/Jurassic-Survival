@@ -230,7 +230,8 @@ func _bite() -> void:
 
 func _flank_point() -> Vector3:
 	var target_pos := _target.global_position
-	if data.pack.is_empty() or _distance_to(target_pos) < 5.0:
+	var distance := _distance_to(target_pos)
+	if data.pack.is_empty() or distance < (bite_range + 0.8 if dynamic_ai else 5.0):
 		return target_pos
 	if advanced_ecology and pack_leader == self:
 		ai_role = "Líder"
@@ -240,15 +241,16 @@ func _flank_point() -> Vector3:
 		if ai_cooperation < 0.3:
 			ai_role = "Individual"
 			return target_pos
-		var rank := 0
-		for member: DinosaurCore in living_dinosaurs():
-			if member != self and member != pack_leader and _valid(member) and shares_pack_with(member) and String(member.name) < String(name):
-				rank += 1
-		side = 1.0 if rank % 2 == 0 else -1.0
+		# La ecología ya revisa la manada en su cadencia; no repetir
+		# un recorrido por todos los dinosaurios por paso físico.
+		side = pack_flank_side if advanced_ecology else side
 		ai_role = "Flanco I" if side > 0.0 else "Flanco D"
 	var from := global_position - target_pos
 	from.y = 0.0
-	return target_pos + from.normalized().rotated(Vector3.UP, side * 0.9) * 3.0
+	# Reducir progresivamente el flanco cerca de la mordida en vez
+	# de converger todos al mismo punto al cruzar un umbral fijo.
+	var offset := clampf(distance - bite_range - 0.8, 0.0, 3.0) if dynamic_ai else 3.0
+	return target_pos + from.normalized().rotated(Vector3.UP, side * 0.9) * offset
 
 func _think_stalk() -> void:
 	if dynamic_ai and not perception.sees_target:

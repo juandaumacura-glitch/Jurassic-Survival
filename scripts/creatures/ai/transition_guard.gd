@@ -15,7 +15,8 @@ func _ai_guard() -> bool:
 			ai_reason = "Ruta bloqueada: cambia recorrido"
 		else:
 			ai_route_retry_time = 2.0
-			_ai_abandon("Ruta bloqueada: abandona acción", state == State.FLEE)
+			var remembered := _ai_remember_blocked()
+			_ai_abandon("Ruta bloqueada: abandona acción", state == State.FLEE, not remembered)
 		return true
 	# La huida tiene su propia salida y limpia cualquier intención residual.
 	if state in [State.FLEE, State.DEAD]:
@@ -28,7 +29,8 @@ func _ai_guard() -> bool:
 			_ai_abandon("Objetivo ahora es aliado")
 			return true
 		if perception.sees_target and not _can_approach_elevation(_target):
-			_ai_abandon("Objetivo fuera de altura navegable")
+			var remembered := _ai_remember_blocked()
+			_ai_abandon("Objetivo fuera de altura navegable", false, not remembered)
 			return true
 	if ai_intent == Utility.Intent.HUNT:
 		if hunger < data.hungry_at * 0.65:

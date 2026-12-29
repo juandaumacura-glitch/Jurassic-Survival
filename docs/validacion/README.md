@@ -25,3 +25,5 @@ Total: **191 registros históricos archivados**. Se mantienen los 4 registros de
 - [Limpieza previa a 10.2.5: QA 32/32](limpieza_10_2_5/qa_resumen.json) y [validación estricta](limpieza_10_2_5/strict_resumen.txt).
 
 - [Fase 10.2.5 — QA 33/33](validacion_fase10_2_5/qa_resumen.json), [estricta](validacion_fase10_2_5/strict_resumen.txt) y [transiciones 23/23](validacion_fase10_2_5/transiciones_resumen.txt).
+
+- [Fase 10.2.5.1 — QA consolidado](validacion_fase10_2_5_1/qa_consolidado.json), [estricta](validacion_fase10_2_5_1/strict_resumen.txt), [encuentros](validacion_fase10_2_5_1/encuentros_resumen.txt) y [observaciones comparativas](validacion_fase10_2_5_1/observaciones.csv).

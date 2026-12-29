@@ -355,12 +355,17 @@ check('"core_stability_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding
       "Falta ejecutar regresión de núcleo")
 for rel in ("tests/ai_transition_stability_test.gd.uid", "scripts/creatures/ai/transition_guard.gd.uid"):
     check((ROOT / rel).is_file(), f"Falta UID de Fase 10.2.5: {rel}")
+# 10.2.5.1: módulos y suite registrados, incluyendo ambos runners.
+for rel in ("scripts/creatures/ai/encounter_tracking.gd", "scripts/creatures/ai/encounter_memory.gd", "tests/ai_encounter_recovery_test.gd"):
+    check((ROOT / rel).is_file() and (ROOT / (rel + ".uid")).is_file(), f"Falta módulo o UID 10.2.5.1: {rel}")
+for runner in ("tests/run_all.ps1", "tests/run_qa.py"):
+    check('"ai_encounter_recovery_test"' in (ROOT / runner).read_text(encoding="utf-8"), f"No se registra suite de encuentros: {runner}")
 if errors:
     print("FALLO:")
     for error in errors:
         print(" -", error)
     sys.exit(1)
 
-print("OK: pruebas estáticas de Fase 10.2.5 y fases anteriores superadas.")
+print("OK: pruebas estáticas de Fase 10.2.5.1 y fases anteriores superadas.")
 print("NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.")
 

@@ -1,6 +1,12 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.5 — Estabilidad, prioridades y transiciones de IA dinámica.** Pendiente confirmación manual en Windows.
-- Validación automatizada: 33/33 QA y 23/23 comprobaciones nuevas; 99 scripts válidos, 42 categorías de advertencias. Ver [auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5.md).
+**Fase 10.2.5.1 — Encuentros defensivos y rutas inaccesibles.** Pendiente confirmación manual en Windows.
+- Ventana de represalia acotada, concedida una vez por encuentro visible; no se reinicia por impactos ni cambio de agresor. Se conserva retirada, espacio territorial, visión y saciedad.
+- Advertencia pasiva de duración acotada con memoria local del intruso; no confunde el movimiento propio con una nueva intrusión. Una agresión real o aproximación observada permite reaccionar.
+- Memoria temporal de impedimentos de navegación, ruta parcial detectada en las consultas existentes, proyección reutilizada y flancos decididos en la cadencia de manada.
+- QA consolidado: 34/34 (corrida principal 33/34 y repetición aislada de la suite antigua tras un aviso interno Jolt); 37/37 comprobaciones nuevas, 102 scripts válidos con 42 categorías estrictas, 20 observaciones experimentales.
+- Ver [notas 10.2.5.1](docs/historial/fase_10/FASE_10_2_5_1_NOTAS.md), [auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5_1.md) y pruebas específicas.
+
+- Validación automatizada de la fase 10.2.5 anterior: 33/33 QA y 23/23 comprobaciones nuevas; 99 scripts válidos, 42 categorías de advertencias. Ver [auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5.md).
 - La evaluación de riesgo emplea observación visible y ahora puede motivar una retirada conservadora durante la decisión de caza. Conserva los pesos previos y no altera la política territorial ni de represalia.
 - La caza comparte un presupuesto desde la primera identificación hasta la búsqueda y el cambio de presa. Las referencias liberadas se invalidan antes de percepción; hay pausas para rutas bloqueadas y recuperación no interrumpida por ruidos ordinarios. Ver [notas de 10.2.5](docs/historial/fase_10/FASE_10_2_5_NOTAS.md).
 - Escenarios históricos trasladados a tests/fixtures/ y registros antiguos archivados en GitHub. Ver docs/validacion/README.md y tests/fixtures/README.md.

@@ -1,0 +1,9 @@
+{
+  "godot": "4.8.stable.official.6b1d9928d",
+  "passed": true,
+  "checks": 34,
+  "successful": 34,
+  "note": "33/34 en corrida concurrente; dinosaur_test terminó con 0 fallos lógicos, pero emitió advertencia interna de Jolt. Repetición aislada 3/3 (importación, estática y dinosaur_test), sin advertencia. El resumen original no se alteró. Estática ampliada, ejecutada de nuevo correctamente.",
+  "original": "qa_resumen.json",
+  "retry": "qa_repeticion_aislada.json"
+}

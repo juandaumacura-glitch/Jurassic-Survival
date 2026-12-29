@@ -1,0 +1,30 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic_qa_koyhpa5d/dynamic_ecosystem_test/XDG_DATA_HOME/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 2
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Investiga ruido | NONE
+OK    manada recibe solo posición comunicada, sin objetivo omnisciente
+[JURASSIC][AI_LAB] Cazador: WANDER -> ATTACK | Nueva presa visible | HUNT
+OK    IA dinámica alcanza y daña físicamente al herbívoro
+OK    el herbívoro puede morir por caza autónoma
+[JURASSIC][AI_LAB] Cazador: ATTACK -> WANDER | Objetivo perdido o muerto | NONE
+[JURASSIC][AI_LAB] Cazador: WANDER -> THREATEN | Defiende espacio personal | DEFEND
+[JURASSIC][AI_LAB] Cazador: THREATEN -> WANDER | Defensa: advertencia cumplida | NONE
+[JURASSIC][AI_LAB] Cazador: WANDER -> EAT | Carroña visible: se alimenta por hambre | NONE
+OK    el carnívoro reconoce el cadáver como alimento
+OK    alimentación reduce hambre en IA dinámica
+OK    laboratorio se libera sin animales residuales
+Jurassic Survival Fase 9 — Isla Bruma. { "trees": 273, "rocks": 59, "bushes": 220, "ferns": 304, "grass": 1144, "instances": 3169, "batches": 268 } | generación 7259 ms
+Fase 10.2.2: supervivencia e IA ecológica activas.
+OK    isla 10.2 contiene 18 dinosaurios
+OK    supervivencia permanece activa
+OK    todas las especies de la isla usan IA nueva
+OK    30 s simulados de isla sin posiciones, velocidades o necesidades inválidas
+Estados observados en isla: ["WANDER", "INVESTIGATE", "GRAZE", "FLEE", "ATTACK", "STALK", "REST", "SEARCH"] | tiempo de pared (headless): 28886 ms
+OK    isla se libera sin dinosaurios residuales
+Fallos: 0

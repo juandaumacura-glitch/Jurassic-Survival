@@ -103,3 +103,15 @@
 | Medio | Carroña inaccesible se olvidaba sin pausa al fallar ruta; retorno al territorio o grupo podía reintentar inmediatamente. | Pausa de comida existente (8 s) y pausa de ruta (2 s), sin teletransportar. |
 | Bajo | Diagnóstico de riesgo contaba la intención interna de otros actores, no solo datos observables. | Solo candidatos visibles y perfiles de peligro; retirada de alto riesgo únicamente durante decisiones de caza. |
 | Limitación | Una alerta de bloqueo no demuestra fallo; la navegación procedural y el ajuste de riesgo necesitan pruebas visuales. | Conservar límites, telemetría y QA; validar en Windows antes de ajustar balance. |
+
+
+## 10.2.5.1 — Auditoría experimental y correcciones
+| Nivel | Hallazgo reproducido | Resolución |
+|---|---|---|
+| Alto | Una agresión a 0,3 s del final de defensa solo permitía 0,283 s de ATTACK. | Plazo defensivo único para reacción visible, conservando tiempo/origen y límite máximo; 3 s de pausa tras agotarlo. |
+| Medio | Aviso pasivo repetido de 9–10 s sin obstáculo. | Aviso por perfil de 2,5–5 s (si no hay escalada), memoria por contacto observado y pequeño recorrido de separación. |
+| Medio | Al volver a explorar, el animal podía acercarse a un intruso inmóvil y atacarlo por su propio movimiento. | La memoria diferencia aproximación observada del intruso de movimiento del observador. Una agresión nueva o aproximación real no se suprime. |
+| Medio | Hueco, desnivel o barrera no horneada: reintentos del mismo blanco tras abandono. | Recuerdo local por posición, expiración y revisión del mapa; abandonar rutas parciales que no permiten contacto sin repetir recorridos. |
+| Bajo | El cálculo del flanco recorría el grupo por frame de persecución y los compañeros convergían a la vez. | Reutilizar actualización de manada; transición gradual del flanco al contacto. No alterar capas/máscaras ni masas. |
+| Medio | Regresión intermedia: la separación tras una advertencia hacía perder de vista una presa recién abatida. | Retomar alimentación solo si la selección existente confirma carroña apta y visible. Regresión dinámica de ecosistema verificada. |
+| Pendiente | Calidad visual de advertencia, encuentros prolongados en isla y rendimiento gráfico Windows/Vulkan. | Prueba manual de F3 y seguimiento, no inferir ausencia de fallos. |

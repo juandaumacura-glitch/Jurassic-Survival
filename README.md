@@ -2,7 +2,7 @@
 
 Prototipo original de supervivencia y exploración en primera persona en Isla Bruma. Godot **4.8 Stable**, GDScript, Windows 10/11, renderizador Forward+ (Vulkan).
 
-**Estado:** Fase 10.2.5 — estabilidad y prioridades de IA dinámica. Guardias contra bloqueos, presupuesto de caza compartido, memoria válida y retirada por riesgo alto visible. Sin dependencias nuevas ni cambios de perfiles oficiales.
+**Estado:** Fase 10.2.5.1 — encuentros defensivos y navegación. Advertencias acotadas, represalia ante daño con límite propio y memoria de rutas inaccesibles. Sin dependencias nuevas ni cambios de perfiles oficiales.
 
 ## Ejecutar
 
@@ -68,3 +68,5 @@ Alternativa Windows: `powershell -ExecutionPolicy Bypass -File tests/run_all.ps1
 - [Historial de fases y README anterior](docs/historial/).
 
 Las pruebas headless no sustituyen la revisión gráfica, el rendimiento en Intel UHD, el audio audible ni la prueba manual con Vulkan en Windows. La validación manual de la fase de estabilidad queda pendiente.
+
+- [Encuentros defensivos y navegación 10.2.5.1](docs/historial/fase_10/FASE_10_2_5_1_NOTAS.md) y [auditoría comparativa](docs/auditorias/AUDITORIA_FASE_10_2_5_1.md).

@@ -15,6 +15,7 @@ var _food_unseen := 0.0
 var _food_ignore_id := 0
 var _food_ignore_time := 0.0
 var pack_refresh := 0.0
+var pack_flank_side := 1.0
 
 func _try_eat() -> bool:
 	if hunger < data.hungry_at:
@@ -211,12 +212,19 @@ func _update_ecology(delta: float) -> void:
 		return
 	pack_refresh = 0.65
 	pack_leader = null
+	pack_flank_side = 1.0
 	if not data.pack.is_empty():
 		pack_leader = self
+		var earlier := 0
 		for member: DinosaurCore in living_dinosaurs():
 			if shares_pack_with(member) and _valid(member):
+				if dynamic_ai and member != self and String(member.name) < String(name):
+					earlier += 1
 				if member.health > pack_leader.health + 0.1 or (absf(member.health - pack_leader.health) <= 0.1 and member.get_index() < pack_leader.get_index()):
 					pack_leader = member
+		if dynamic_ai and pack_leader != self and String(pack_leader.name) < String(name):
+			earlier -= 1
+		pack_flank_side = 1.0 if earlier % 2 == 0 else -1.0
 
 
 # --- Depuración -------------------------------------------------------------

@@ -39,6 +39,8 @@ func _update_debug() -> void:
 			_debug.text += "\nIntención %s | ruta fallos %d | acción %.1fs" % [Utility.Intent.keys()[ai_intent], nav_failures, _state_time]
 			if Defense.confirmed_aggressor(self, ai_attacker):
 				_debug.text += "\nAgresor: %s | memoria %.1fs | límite %.1fm" % [ai_attacker.name, ai_defense_time, Defense.conflict_range(self, ai_attacker)]
+				if _ai_is_defensive():
+					_debug.text += " | respuesta %.1fs" % maxf(0.0, maxf(data.defense_budget, ai_response_deadline) - ai_pursuit_time)
 			_debug.text += "\n%s | cautela %.2f | persistencia %.2f" % [ai_role, caution, ai_persistence]
 		if is_instance_valid(_debug_geometry):
 			var lines := _debug_mesh

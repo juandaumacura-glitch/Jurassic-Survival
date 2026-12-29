@@ -1,0 +1,72 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[JURASSIC][INFO][DIAGNOSTICS] Registro activado. Archivo: /tmp/jurassic_qa_koyhpa5d/ai_encounter_recovery_test/XDG_DATA_HOME/godot/app_userdata/Jurassic Survival/logs/godot.log
+[JURASSIC][INFO][DIAGNOSTICS] Pulsa F11 para abrir la carpeta de registros.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 1
+Laboratorio 10.2.2: IA y defensa natural activas.
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 4
+[JURASSIC][AI_LAB] Cazador: WANDER -> THREATEN | Defiende espacio personal | DEFEND
+OK    raptor: advertencia inicial
+OK    raptor: cerca del límite real
+[JURASSIC][AI_LAB] Cazador: THREATEN -> ATTACK | Defensa: responde al agresor confirmado | DEFEND
+OK    raptor: agresión tardía abre ventana acotada
+OK    raptor: conserva origen y límite total
+OK    raptor: impactos no renuevan la ventana
+OK    raptor: represalia tardía llega a contacto real
+[JURASSIC][AI_LAB] Cazador: ATTACK -> WANDER | Defensa: perdió contacto | NONE
+OK    raptor: se retira sin cazar
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 5
+[JURASSIC][AI_LAB] Defensor: WANDER -> THREATEN | Defiende espacio personal | DEFEND
+OK    triceratops: advertencia inicial
+OK    triceratops: cerca del límite real
+[JURASSIC][AI_LAB] Defensor: THREATEN -> ATTACK | Defensa: responde al agresor confirmado | DEFEND
+OK    triceratops: agresión tardía abre ventana acotada
+OK    triceratops: conserva origen y límite total
+OK    triceratops: impactos no renuevan la ventana
+OK    triceratops: represalia tardía llega a contacto real
+[JURASSIC][AI_LAB] Defensor: ATTACK -> WANDER | Defensa: intruso se alejó | NONE
+OK    triceratops: se retira sin cazar
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 4
+[JURASSIC][AI_LAB] Cazador: WANDER -> THREATEN | Defiende espacio personal | DEFEND
+OK    Presencia pasiva provoca aviso
+[JURASSIC][AI_LAB] Cazador: THREATEN -> WANDER | Defensa: advertencia cumplida | NONE
+OK    Aviso pasivo tiene salida anticipada
+OK    El mismo intruso pasivo no reinicia la advertencia
+OK    El propio movimiento no convierte a un intruso inmóvil en agresor
+OK    Acercamiento real no queda suprimido por la memoria
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Defensa: advertencia cumplida | NONE
+OK    Daño confirmado no queda suprimido por memoria de aviso
+[JURASSIC][AI_LAB] Cazador: INVESTIGATE -> THREATEN | Defiende espacio personal | DEFEND
+[JURASSIC][AI_LAB] Cazador: THREATEN -> ATTACK | Defensa: responde al agresor confirmado | DEFEND
+OK    Nueva agresión después del aviso causa respuesta física
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 4
+[JURASSIC][AI_LAB] Cazador: WANDER -> THREATEN | Defiende espacio personal | DEFEND
+OK    Preparación para daño reiterado
+OK    Daño reiterado comienza en el límite
+[JURASSIC][AI_LAB] Cazador: THREATEN -> ATTACK | Defensa: responde al agresor confirmado | DEFEND
+OK    Ventana de reacción registrada
+[JURASSIC][AI_LAB] Cazador: ATTACK -> WANDER | Defensa: límite del conflicto | NONE
+OK    Golpes continuos no prolongan un mismo conflicto
+OK    Pausa de recuperación tras agotar respuesta
+[JURASSIC][AI_LAB] Cazador: WANDER -> INVESTIGATE | Defensa: límite del conflicto | NONE
+OK    Daño repetido durante la pausa no reinicia ATTACK
+Laboratorio: dinosaurios reiniciados.
+Laboratorio IA: escenario 4
+[JURASSIC][AI_LAB] Cazador: WANDER -> ATTACK | Ruta de prueba | HUNT
+[JURASSIC][AI_LAB] Cazador: ATTACK -> WANDER | Ruta bloqueada: abandona acción | NONE
+OK    Fallo de ruta termina acción y limpia objetivo
+OK    Recuerda destino de la ruta bloqueada
+OK    No reintenta el mismo objetivo visible
+OK    Movimiento relevante permite reevaluar la ruta
+OK    Memoria de ruta vigente
+OK    Cambio de mapa invalida impedimento
+OK    Obstáculo puede reevaluarse tras vencer memoria
+OK    Memoria local acotada
+OK    Memoria expirada se libera
+OK    Sin actores residuales
+Encuentros y rutas: 37 comprobaciones; fallos: 0

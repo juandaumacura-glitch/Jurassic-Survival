@@ -101,7 +101,7 @@ func _pack_alert_impl(target: Node3D, point: Vector3) -> void:
 	if dynamic_ai:
 		if not _valid(target) or state == State.FLEE or state == State.DEAD or ai_recover_time > 0.0:
 			return
-		if ai_cooperation < 0.3 or _ai_kind(target) != Utility.Intent.HUNT or ai_search_active or _calm_time > 0.0:
+		if ai_cooperation < 0.3 or _ai_ignores(target) or _ai_route_blocked(target, point) or hunger < data.hungry_at or not Utility.hunt_eligible(self, target) or ai_search_active or _calm_time > 0.0:
 			return
 		if _ai_engaged() or perception.sees_target or ai_intent != Utility.Intent.NONE:
 			return

@@ -22,6 +22,16 @@ static func confirmed_aggressor(observer: DinosaurCore, candidate: Node3D) -> bo
 		and candidate == observer.ai_attacker and candidate != observer \
 		and not DinosaurRelations.same_pack(observer, candidate)
 
+## La advertencia pasiva debe terminar antes del presupuesto máximo del
+## conflicto. Los perfiles siguen determinando umbrales y tiempos.
+static func passive_warning_limit(observer: DinosaurCore) -> float:
+	return minf(observer.data.defense_budget, clampf(observer.data.defense_warning * 3.0, 2.5, 5.0))
+
+## Ventana mínima de reacción desde la primera agresión visible del encuentro.
+## El límite se fija una sola vez y NO se renueva por golpes ni por cambio de rival.
+static func response_window(observer: DinosaurCore) -> float:
+	return clampf(2.0 + observer.bite_windup + observer.bite_cooldown * 0.4, 3.0, 5.0)
+
 ## Se admite una reacción más amplia ante daño real, sin usar el radio
 ## visual completo como alcance de persecución.
 static func retaliation_limit(observer: DinosaurCore) -> float:
