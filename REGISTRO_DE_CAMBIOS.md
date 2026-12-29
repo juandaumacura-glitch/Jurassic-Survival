@@ -79,3 +79,11 @@
 - `dinosaur_health.gd`: amplía la identificación a la distancia de defensa de especies grandes sin conceder visión.
 - `dynamic_targeting.gd`: reconsidera a un nuevo agresor visible y conserva presupuesto y origen del conflicto.
 - Suite `defensive_retaliation_test.gd` con UID; integración en los tres comprobadores existentes. Sin cambios en escenas, perfiles ni controles.
+
+## 10.2.4.2 — Represalia en juego real
+- `dinosaur_core.gd`, `dinosaur_health.gd`: memoria temporal de radio asociado al autor del daño. Reconocimiento separado de visión y avance.
+- `defensive_policy.gd`: límite de respuesta por perfil y desplazamiento necesario para acercarse al agresor confirmado, sin alterar la defensa de proximidad.
+- `dynamic_targeting.gd`, `defense_behavior.gd`: propagan y limpian el radio; preferencia por agresor válido visible, preparación corta solo ante daño real, límite de conflicto anterior conservado.
+- `dinosaur_debug.gd`: F3 muestra identidad del agresor, memoria y límite; los motivos distinguen preparación de enfriamiento.
+- Nueva suite `retaliation_gameplay_test.gd` y UID; integrada en los runners y validación estática. Opera sobre escenas y recursos originales del juego. No se modifica el equipo, el balance de las especies ni los ajustes del proyecto.
+- Se preserva sin cambios el commit del usuario cf12158fd9c0356470a5dd1ed462082752f7f636 (espera de navegación en injury_test.gd).

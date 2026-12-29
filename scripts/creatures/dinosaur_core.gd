@@ -58,6 +58,8 @@ var ai_reason := "Explorar"
 var ai_score := 0.0
 var ai_attacker: Node3D
 var ai_defense_time := 0.0
+## Radio capturado al recibir daño, no es alcance de mordida ni visión.
+var ai_retaliation_radius := 0.0
 var ai_curiosity := 0.5
 var ai_persistence := 0.5
 var ai_cooperation := 0.5

@@ -46,12 +46,20 @@ func _apply_damage_impl(amount: float, point: Vector3, direction: Vector3,
 		if health <= flee_health or data.timid:
 			_flee_from_point(source)
 			return
-		# Conservar el mínimo histórico de 8 m y respetar la zona de defensa
-		# en especies grandes. Registrar no concede visión ni permite atacar.
-		if attacker != null and global_position.distance_to(attacker.global_position) <= maxf(8.0, DinosaurDefensePolicy.release(self)):
-			ai_attacker = attacker
-			ai_defense_time = 12.0
-			_calm_time = 0.0
+		# El radio de aviso NO limita la identificación de un daño real.
+		# Guardar el alcance acotado de la respuesta; la visión se verifica
+		# por separado antes de seleccionar o alcanzar al agresor.
+		if attacker != null:
+			var distance := global_position.distance_to(attacker.global_position)
+			var recognition := maxf(8.0, maxf(data.sight_range, DinosaurDefensePolicy.release(self)))
+			if distance <= recognition:
+				var radius := DinosaurDefensePolicy.damage_radius(self, distance)
+				if attacker == ai_attacker and ai_defense_time > 0.0:
+					radius = maxf(radius, ai_retaliation_radius)
+				ai_attacker = attacker
+				ai_defense_time = 12.0
+				ai_retaliation_radius = radius
+				_calm_time = 0.0
 		# Una advertencia activa conserva su presupuesto; no cambia a
 		# investigación por cada impacto ni olvida la intención defensiva.
 		if state not in [State.ATTACK, State.STALK, State.FLEE, State.THREATEN]:

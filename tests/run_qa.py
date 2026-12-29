@@ -16,7 +16,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 FAILURE = re.compile(r"SCRIPT ERROR:|ERROR:|WARNING:|^FALLO|SCRIPT INVÁLIDO", re.M)
 GROUPS = {
-    "ia": ("ai_test", "species_ai_test", "dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "relations_ai_test"),
+    "ia": ("ai_test", "species_ai_test", "dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "retaliation_gameplay_test", "relations_ai_test"),
     "supervivencia": ("survival_vitals_test", "survival_integration_test", "arm_lifecycle_test", "survival_contact_regression_test", "injury_test"),
     "desarrollo": ("script_validation_test", "diagnostics_test", "dev_workbench_test"),
     "nucleo": ("core_stability_test", "relations_ai_test", "audit_regression_test"),

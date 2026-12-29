@@ -1,5 +1,10 @@
-# Jurassic Survival — Fase 10.2.4.1: Amenazas y represalias
+# Jurassic Survival — Fase 10.2.4.2: Represalia en juego real
 Proyecto 3D original de supervivencia y exploración, inspirado en la filosofía de los juegos de dinosaurios de finales de los noventa. Godot **4.8**, Windows 10/11, renderizador Forward+ (Vulkan).
+
+## Actualización 10.2.4.2 — Represalia en juego real
+- Se reproduce y corrige el bloqueo tras daño del equipo virtual desde fuera del radio territorial: reconocimiento del agresor, radio y desplazamiento de represalia acotados, prioridad al agresor visible.
+- La defensa pasiva, la visión, el alcance físico de contacto, el tiempo máximo y la retirada se conservan. F3 muestra el agresor confirmado y el límite de respuesta.
+- Nueva regresión integrada con el equipo físico del juego: `python tests/run_qa.py --godot godot --suite retaliation_gameplay_test`. [Notas](FASE_10_2_4_2_NOTAS.md) y [auditoría](docs/AUDITORIA_FASE_10_2_4_2.md).
 
 ## Actualización 10.2.4.1 — Amenazas y represalias
 - Se corrige la advertencia que persistía tras daño confirmado: se conserva la distancia pasiva y se habilita una respuesta limitada al agresor visible.

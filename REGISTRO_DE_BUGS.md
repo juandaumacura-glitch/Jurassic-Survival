@@ -82,3 +82,11 @@
 | Medio | Límite fijo de 8 m para reconocer un atacante, incluso en especies con defensa de mayor radio. | Conservar mínimo anterior y permitir reconocimiento hasta el radio de liberación de la especie. |
 | Medio (relacionado) | Durante defensa activa, otro agresor visible fuera del radio de ataque pasivo no se reconsideraba; cambiar de objetivo renovaba el tiempo y origen. | Reconsideración acotada por visión, altura, distancia y presupuesto original. |
 | Limitación | La distancia de liberación no garantiza llegar a atacar: la distancia desde el origen de defensa puede detener antes al dinosaurio. | Se conserva este límite intencional; no se fuerza la persecución ni se aumenta el daño. |
+
+## 10.2.4.2 — Represalia en juego real
+| Nivel | Hallazgo | Corrección |
+|---|---|---|
+| Alto | El daño que llegaba desde más allá de la zona de liberación se aplicaba, pero no registraba al autor. Tras investigar, la IA podía advertirle como intruso pasivo sin atacar. Reproducido con equipo virtual en tres especies. | Registrar autor en un radio de reconocimiento separado; valorar agresor con visión y alcance de respuesta acotado. |
+| Medio | Aunque un atacante se confirmase, el límite de desplazamiento pasivo podía interrumpir la aproximación mucho antes del alcance físico. | Límite de desplazamiento derivado del radio de respuesta, topado por el perfil; permanece el límite de tiempo. |
+| Bajo | El motivo de THREATEN no distinguía espera de represalia de advertencia normal. | Diagnóstico explícito F3 y preparación corta únicamente para agresor confirmado. |
+| Limitación | No se garantiza una mordida si el actor se oculta, sale del límite, se agota la resistencia o hay heridas graves. | Mantener retirada, percepción y navegación; no otorgar visión ni ataque omnisciente. |

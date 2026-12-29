@@ -327,7 +327,7 @@ for path in ("scenes/fase10_ai_lab.tscn", "scripts/creatures/ai/dynamic_targetin
     check((ROOT / path).is_file(), f"Falta módulo 10.2: {path}")
 check("dynamic_ecosystem = true" in (ROOT / "scenes/fase10.tscn").read_text(encoding="utf-8"),
       "La escena principal debe activar la IA dinámica")
-for test in ("dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "relations_ai_test"):
+for test in ("dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "retaliation_gameplay_test", "relations_ai_test"):
     check((ROOT / f"tests/{test}.gd").is_file(), f"Falta suite 10.2: {test}")
     check(f'"{test}"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"), f"Falta ejecutar {test}")
 
@@ -348,8 +348,8 @@ check("DeveloperWorkbench" not in (ROOT / "scenes/fase10.tscn").read_text(encodi
       "El banco de trabajo no debe cargarse en la partida normal")
 check('"dev_workbench_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
       "Falta regresión del banco de desarrollo")
-# Fases 10.2.4 y 10.2.4.1: pruebas de núcleo y represalia con UID.
-for rel in ("tests/core_stability_test.gd", "tests/core_stability_test.gd.uid", "tests/defensive_retaliation_test.gd", "tests/defensive_retaliation_test.gd.uid"):
+# Fases 10.2.4 a 10.2.4.2: pruebas de núcleo y represalia con UID.
+for rel in ("tests/core_stability_test.gd", "tests/core_stability_test.gd.uid", "tests/defensive_retaliation_test.gd", "tests/defensive_retaliation_test.gd.uid", "tests/retaliation_gameplay_test.gd", "tests/retaliation_gameplay_test.gd.uid"):
     check((ROOT / rel).is_file(), f"Falta regresión de núcleo o represalia: {rel}")
 check('"core_stability_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
       "Falta ejecutar regresión de núcleo")
@@ -359,6 +359,6 @@ if errors:
         print(" -", error)
     sys.exit(1)
 
-print("OK: pruebas estáticas de Fase 10.2.4.1 y fases anteriores superadas.")
+print("OK: pruebas estáticas de Fase 10.2.4.2 y fases anteriores superadas.")
 print("NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.")
 

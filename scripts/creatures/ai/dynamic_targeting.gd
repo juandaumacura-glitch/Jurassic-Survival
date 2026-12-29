@@ -34,6 +34,7 @@ func _tick_dynamic(delta: float) -> void:
 	if ai_defense_time <= 0.0 or not _valid(ai_attacker) or DinosaurRelations.same_pack(self, ai_attacker):
 		ai_attacker = null
 		ai_defense_time = 0.0
+		ai_retaliation_radius = 0.0
 	ai_recover_time = maxf(0.0, ai_recover_time - delta)
 	if ai_search_active:
 		ai_search_elapsed += delta
@@ -75,6 +76,7 @@ func _ai_clear_tracking() -> void:
 	ai_pursuit_time = 0.0
 	ai_attacker = null
 	ai_defense_time = 0.0
+	ai_retaliation_radius = 0.0
 	ai_clue = Vector3.ZERO
 	_search_points.clear()
 	_last_dir = Vector3.ZERO
@@ -115,10 +117,12 @@ func _ai_track(candidate: Node3D, score: float, reason: String) -> void:
 	# No heredar visión, rumbo, comida ni presupuesto de otro individuo.
 	var previous_attacker := ai_attacker
 	var retaliation := ai_defense_time
+	var retaliation_radius := ai_retaliation_radius
 	_ai_clear_tracking()
 	if is_instance_valid(previous_attacker) and previous_attacker == candidate and retaliation > 0.0:
 		ai_attacker = previous_attacker
 		ai_defense_time = retaliation
+		ai_retaliation_radius = retaliation_radius
 	_target = candidate
 	ai_score = score
 	ai_intent = next_intent
@@ -141,12 +145,12 @@ func _ai_kind(candidate: Node3D) -> Utility.Intent:
 	if not _valid(candidate) or candidate == self or DinosaurRelations.same_pack(self, candidate):
 		return Utility.Intent.NONE
 	if Defense.confirmed_aggressor(self, candidate) \
-			and global_position.distance_to(candidate.global_position) <= Defense.release(self):
+			and global_position.distance_to(candidate.global_position) <= Defense.conflict_range(self, candidate):
 		return Utility.Intent.DEFEND
 	if candidate == _target:
 		if ai_intent == Utility.Intent.COMPETE and _ai_engaged() and _distance_to(ai_hunt_origin) <= data.defense_leash:
 			return Utility.Intent.COMPETE
-		if ai_intent == Utility.Intent.DEFEND and global_position.distance_to(candidate.global_position) <= Defense.release(self):
+		if ai_intent == Utility.Intent.DEFEND and global_position.distance_to(candidate.global_position) <= Defense.conflict_range(self, candidate):
 			return Utility.Intent.DEFEND
 		if ai_intent == Utility.Intent.HUNT and hunger >= data.hungry_at * 0.65 and Utility.hunt_eligible(self, candidate):
 			return Utility.Intent.HUNT
@@ -174,6 +178,9 @@ func _ai_score_candidate(candidate: Node3D, eye: Vector3) -> float:
 		return -INF
 	if kind == Utility.Intent.HUNT and (state == State.EAT or ai_recover_time > 0.0):
 		return -INF
+	# Una represalia confirmada y visible prevalece sobre presas o intrusos pasivos.
+	if kind == Utility.Intent.DEFEND and Defense.confirmed_aggressor(self, candidate):
+		return 150.0
 	var score := Utility.score(self, candidate, kind)
 	return score if score >= 22.0 else -INF
 
@@ -216,7 +223,7 @@ func _ai_select() -> void:
 						call("_flee_from_point", danger, false)
 						return
 				if Defense.confirmed_aggressor(self, ai_attacker) and ai_attacker != _target \
-						and _distance_to(ai_attacker.global_position) <= Defense.release(self) \
+						and _distance_to(ai_attacker.global_position) <= Defense.conflict_range(self, ai_attacker) \
 						and _can_approach_elevation(ai_attacker) \
 						and perception.can_see(self, eye_defense, ai_attacker):
 					# Cambiar de agresor no debe prolongar el mismo conflicto.
@@ -276,7 +283,7 @@ func _ai_select() -> void:
 			ai_score = best_score
 		return
 	var lost := current_score == -INF
-	var immediate_defense := _ai_kind(best) == Utility.Intent.DEFEND and _distance_to(best.global_position) <= Defense.strike(self)
+	var immediate_defense := _ai_kind(best) == Utility.Intent.DEFEND and _distance_to(best.global_position) <= Defense.escalation_range(self, best)
 	if not lost and not immediate_defense and (ai_commit_time > 0.0 or best_score < current_score + data.switch_margin):
 		ai_score = current_score
 		return

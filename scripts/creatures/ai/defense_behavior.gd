@@ -8,7 +8,7 @@ func _think_defense(delta: float) -> bool:
 	if not _valid(_target):
 		_ai_abandon("Defensa: intruso ausente")
 		return true
-	if ai_pursuit_time >= data.defense_budget or _distance_to(ai_hunt_origin) >= data.defense_leash:
+	if ai_pursuit_time >= data.defense_budget or _distance_to(ai_hunt_origin) >= Defense.conflict_leash(self, _target):
 		_ai_abandon("Defensa: límite del conflicto")
 		return true
 	if not perception.sees_target:
@@ -20,7 +20,7 @@ func _think_defense(delta: float) -> bool:
 			_face(perception.last_seen, delta)
 		return true
 	var distance := global_position.distance_to(_target.global_position)
-	if distance > Defense.release(self):
+	if distance > Defense.conflict_range(self, _target):
 		_ai_abandon("Defensa: intruso se alejó")
 		return true
 	var retaliating := Defense.confirmed_aggressor(self, _target)
@@ -34,8 +34,12 @@ func _think_defense(delta: float) -> bool:
 	if state != State.ATTACK:
 		_has_destination = false
 		_face(_target.global_position, delta)
-		ai_reason = "Defensa: advierte al intruso" if ai_intent == Utility.Intent.DEFEND else "Disputa: advierte al rival"
-		if distance <= escalation and _state_time >= data.defense_warning and _cooldown <= 0.0 and _facing(_target.global_position) < 0.8:
+		if retaliating:
+			ai_reason = "Defensa: recupera tras represalia" if _cooldown > 0.0 else "Defensa: prepara represalia"
+		else:
+			ai_reason = "Defensa: advierte al intruso" if ai_intent == Utility.Intent.DEFEND else "Disputa: advierte al rival"
+		var warning_time := minf(data.defense_warning, 0.35) if retaliating else data.defense_warning
+		if distance <= escalation and _state_time >= warning_time and _cooldown <= 0.0 and _facing(_target.global_position) < 0.8:
 			ai_reason = "Defensa: responde al agresor confirmado" if retaliating else "Defensa: ataque para alejar"
 			_change(State.ATTACK)
 		return true

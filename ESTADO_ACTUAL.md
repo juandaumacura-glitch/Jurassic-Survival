@@ -1,5 +1,6 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.4.1 — Amenazas y represalias.** Base 10.2.4 conservada; pendiente confirmación manual en Windows.
+**Fase 10.2.4.2 — Represalia en juego real.** Base 10.2.4.1 y mejora del usuario en injury_test.gd conservadas; pendiente confirmación manual en Windows.
+- Corrige reconocimiento en daño real fuera de defensa pasiva, aproxima al agresor visible con límites y ofrece diagnóstico F3. Nueva suite de integración: 37 comprobaciones. Ver FASE_10_2_4_2_NOTAS.md y docs/AUDITORIA_FASE_10_2_4_2.md.
 - Corrige amenaza persistente tras daño de un agresor confirmado, con respuesta limitada por especie y sin cambiar el balance pasivo; 32 comprobaciones específicas nuevas. Ver FASE_10_2_4_1_NOTAS.md y docs/AUDITORIA_FASE_10_2_4_1.md.
 - Corrige casos reproducibles de alimentación inválida, memoria de represalia, huida y recuperación, progreso residual de navegación, conexiones duplicadas de telemetría y notificación de respawn. Nueva suite de núcleo: 32 comprobaciones. Ver FASE_10_2_4_NOTAS.md y docs/AUDITORIA_FASE_10_2_4.md.
 - Se conserva sin cambios la escena principal, los recursos de especies, la interfaz, el balance oficial y las físicas de agarre.

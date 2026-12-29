@@ -37,6 +37,8 @@ func _update_debug() -> void:
 			_debug.text += "\n%s | prioridad %.0f | visión %s" % [ai_reason, ai_score, "sí" if perception.sees_target else "no"]
 			_debug.text += "\nRelación: " + DinosaurRelations.describe(self, _food if state == State.EAT else _target)
 			_debug.text += "\nIntención %s | ruta fallos %d | acción %.1fs" % [Utility.Intent.keys()[ai_intent], nav_failures, _state_time]
+			if Defense.confirmed_aggressor(self, ai_attacker):
+				_debug.text += "\nAgresor: %s | memoria %.1fs | límite %.1fm" % [ai_attacker.name, ai_defense_time, Defense.conflict_range(self, ai_attacker)]
 			_debug.text += "\n%s | cautela %.2f | persistencia %.2f" % [ai_role, caution, ai_persistence]
 		if is_instance_valid(_debug_geometry):
 			var lines := _debug_mesh
