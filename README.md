@@ -1,5 +1,10 @@
-# Jurassic Survival — Fase 10.2.4: Consolidación del núcleo
+# Jurassic Survival — Fase 10.2.4.1: Amenazas y represalias
 Proyecto 3D original de supervivencia y exploración, inspirado en la filosofía de los juegos de dinosaurios de finales de los noventa. Godot **4.8**, Windows 10/11, renderizador Forward+ (Vulkan).
+
+## Actualización 10.2.4.1 — Amenazas y represalias
+- Se corrige la advertencia que persistía tras daño confirmado: se conserva la distancia pasiva y se habilita una respuesta limitada al agresor visible.
+- Cambiar de agresor no renueva el presupuesto ni el origen del conflicto. Huida, visión, límites, enfriamiento y relaciones se conservan.
+- Nueva prueba: `python tests/run_qa.py --godot godot --suite defensive_retaliation_test`. [Notas](FASE_10_2_4_1_NOTAS.md) y [auditoría](docs/AUDITORIA_FASE_10_2_4_1.md).
 
 ## Actualización 10.2.4 — Consolidación del núcleo
 - Correcciones pequeñas comprobadas antes y después: comida, memoria de agresores, transición huida/reposo, navegación, señales de telemetría y respawn.

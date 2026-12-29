@@ -8,6 +8,7 @@
 - 10.2.2: identidad ecológica, clasificación de relaciones, daño con fuente, carroña visible, cobertura y validación estricta. Pendiente confirmación manual.
 - 10.2.3: herramientas de desarrollo propias; editor aislado de perfiles, matriz, inspector de IA y rendimiento, QA y auditoría de recursos. Pendiente revisión visual en Windows.
 - 10.2.4: núcleo estable, correcciones reproducidas de consumo, memoria, huida, navegación y señales. Pendiente revisión manual.
+- 10.2.4.1: corrección puntual de amenaza y represalia defensiva, reportada por el usuario. Pendiente confirmación jugable.
 - Propuesta 10.2.5: estabilidad de IA, arbitraje, percepción y transiciones.
 - Propuesta 10.2.6: coherencia del jugador, agua, agarre y colisiones.
 - Propuesta 10.2.7: optimización inteligente basada en mediciones (sin degradar IA).

@@ -1,7 +1,7 @@
 extends "res://scripts/creatures/dinosaur_targeting.gd"
 
-## Defensa de proximidad: observar/advertir, avanzar solo si persiste
-## la invasión, liberar al intruso. Nunca deriva una defensa a SEARCH.
+## Defensa de proximidad: advertir al intruso y responder al agresor
+## confirmado dentro de límites. Nunca deriva una defensa a SEARCH.
 func _think_defense(delta: float) -> bool:
 	if not dynamic_ai or not _ai_is_defensive() or not _ai_engaged():
 		return false
@@ -23,18 +23,20 @@ func _think_defense(delta: float) -> bool:
 	if distance > Defense.release(self):
 		_ai_abandon("Defensa: intruso se alejó")
 		return true
+	var retaliating := Defense.confirmed_aggressor(self, _target)
+	var escalation := Defense.escalation_range(self, _target)
 	# Si el intruso abandona el espacio de escalada, la embestida se cancela
 	# aunque aún se vea al intruso dentro de la zona de advertencia.
-	if state == State.ATTACK and (distance > Defense.strike(self) + 0.65 or (_windup < 0.0 and _cooldown > 0.0)):
-		ai_reason = "Defensa: mantiene advertencia"
+	if state == State.ATTACK and (distance > escalation + 0.65 or (_windup < 0.0 and _cooldown > 0.0)):
+		ai_reason = "Defensa: recupera tras represalia" if retaliating else "Defensa: mantiene advertencia"
 		_change(State.THREATEN)
 		return true
 	if state != State.ATTACK:
 		_has_destination = false
 		_face(_target.global_position, delta)
 		ai_reason = "Defensa: advierte al intruso" if ai_intent == Utility.Intent.DEFEND else "Disputa: advierte al rival"
-		if distance <= Defense.strike(self) and _state_time >= data.defense_warning and _cooldown <= 0.0 and _facing(_target.global_position) < 0.8:
-			ai_reason = "Defensa: ataque para alejar"
+		if distance <= escalation and _state_time >= data.defense_warning and _cooldown <= 0.0 and _facing(_target.global_position) < 0.8:
+			ai_reason = "Defensa: responde al agresor confirmado" if retaliating else "Defensa: ataque para alejar"
 			_change(State.ATTACK)
 		return true
 	# Reutiliza la mordida/embestida real y su tiempo de preparación,

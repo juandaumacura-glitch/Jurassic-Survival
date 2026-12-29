@@ -74,3 +74,11 @@
 | Medio | Un actor reobservado provoca error al conectar una señal ya conectada. | Desconectar al salir y comprobar al volver. |
 | Bajo | Daño letal emite dos veces la señal de cambio tras respawn. | Una notificación tras restauración, sin cambiar daño ni reaparición. |
 | Alto (durante implementación) | Referencia temporal a campo de subclase desde la capa de salud no compilaba. | Se encapsula la preparación de huida en la capa propietaria y se comprueba el código final con el motor. |
+
+## 10.2.4.1 — Amenazas y represalias
+| Nivel | Hallazgo | Corrección |
+|---|---|---|
+| Alto (comportamiento) | Daño confirmado durante THREATEN no habilitaba una respuesta al agresor fuera del radio de ataque pasivo. | Escalada y avance limitados al radio de liberación del perfil; conserva visión, preparación, enfriamiento, fatiga y retirada. |
+| Medio | Límite fijo de 8 m para reconocer un atacante, incluso en especies con defensa de mayor radio. | Conservar mínimo anterior y permitir reconocimiento hasta el radio de liberación de la especie. |
+| Medio (relacionado) | Durante defensa activa, otro agresor visible fuera del radio de ataque pasivo no se reconsideraba; cambiar de objetivo renovaba el tiempo y origen. | Reconsideración acotada por visión, altura, distancia y presupuesto original. |
+| Limitación | La distancia de liberación no garantiza llegar a atacar: la distancia desde el origen de defensa puede detener antes al dinosaurio. | Se conserva este límite intencional; no se fuerza la persecución ni se aumenta el daño. |

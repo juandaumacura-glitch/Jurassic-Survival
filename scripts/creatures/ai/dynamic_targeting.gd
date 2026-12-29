@@ -140,7 +140,7 @@ func _ai_track(candidate: Node3D, score: float, reason: String) -> void:
 func _ai_kind(candidate: Node3D) -> Utility.Intent:
 	if not _valid(candidate) or candidate == self or DinosaurRelations.same_pack(self, candidate):
 		return Utility.Intent.NONE
-	if ai_defense_time > 0.0 and is_instance_valid(ai_attacker) and candidate == ai_attacker \
+	if Defense.confirmed_aggressor(self, candidate) \
 			and global_position.distance_to(candidate.global_position) <= Defense.release(self):
 		return Utility.Intent.DEFEND
 	if candidate == _target:
@@ -215,10 +215,16 @@ func _ai_select() -> void:
 						_ai_abandon("Defensa: evita depredador dominante", true)
 						call("_flee_from_point", danger, false)
 						return
-				if ai_defense_time > 0.0 and _valid(ai_attacker) and ai_attacker != _target \
-						and _distance_to(ai_attacker.global_position) <= Defense.strike(self) \
+				if Defense.confirmed_aggressor(self, ai_attacker) and ai_attacker != _target \
+						and _distance_to(ai_attacker.global_position) <= Defense.release(self) \
+						and _can_approach_elevation(ai_attacker) \
 						and perception.can_see(self, eye_defense, ai_attacker):
+					# Cambiar de agresor no debe prolongar el mismo conflicto.
+					var elapsed := ai_pursuit_time
+					var origin := ai_hunt_origin
 					_ai_track(ai_attacker, 100.0, "Defensa: nuevo agresor confirmado")
+					ai_pursuit_time = elapsed
+					ai_hunt_origin = origin
 			return
 	if not _ai_engaged() and stamina <= data.retreat_stamina:
 		if state != State.REST:

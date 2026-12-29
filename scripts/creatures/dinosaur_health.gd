@@ -46,7 +46,9 @@ func _apply_damage_impl(amount: float, point: Vector3, direction: Vector3,
 		if health <= flee_health or data.timid:
 			_flee_from_point(source)
 			return
-		if attacker != null and global_position.distance_to(attacker.global_position) < 8.0:
+		# Conservar el mínimo histórico de 8 m y respetar la zona de defensa
+		# en especies grandes. Registrar no concede visión ni permite atacar.
+		if attacker != null and global_position.distance_to(attacker.global_position) <= maxf(8.0, DinosaurDefensePolicy.release(self)):
 			ai_attacker = attacker
 			ai_defense_time = 12.0
 			_calm_time = 0.0

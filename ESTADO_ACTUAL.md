@@ -1,5 +1,6 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.4 — Consolidación del núcleo.** Base 10.2.3 conservada; pendiente confirmación manual en Windows.
+**Fase 10.2.4.1 — Amenazas y represalias.** Base 10.2.4 conservada; pendiente confirmación manual en Windows.
+- Corrige amenaza persistente tras daño de un agresor confirmado, con respuesta limitada por especie y sin cambiar el balance pasivo; 32 comprobaciones específicas nuevas. Ver FASE_10_2_4_1_NOTAS.md y docs/AUDITORIA_FASE_10_2_4_1.md.
 - Corrige casos reproducibles de alimentación inválida, memoria de represalia, huida y recuperación, progreso residual de navegación, conexiones duplicadas de telemetría y notificación de respawn. Nueva suite de núcleo: 32 comprobaciones. Ver FASE_10_2_4_NOTAS.md y docs/AUDITORIA_FASE_10_2_4.md.
 - Se conserva sin cambios la escena principal, los recursos de especies, la interfaz, el balance oficial y las físicas de agarre.
 - Escenas de desarrollo independientes: `scenes/fase10_dev_lab.tscn` y `scenes/fase10_dev_island.tscn`, F1 para el banco de trabajo. F5 conserva la isla normal.

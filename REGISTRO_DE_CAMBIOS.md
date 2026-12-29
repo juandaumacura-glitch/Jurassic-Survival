@@ -72,3 +72,10 @@
 - `development/dev_telemetry.gd`: desconecta señales de actores que dejan la muestra, sin conservar referencias a actores ni callables auto-referentes.
 - `player_survival.gd`: una sola notificación para el daño letal/respawn.
 - `tests/core_stability_test.gd` y .uid, runners globales y grupo nucleo, validación estática y documentos de auditoría. Se conserva todo archivo existente; ninguna escena, ficha, recurso de audio/visual o ajuste de project.godot fue modificado.
+
+## 10.2.4.1 — Amenazas y represalias
+- `defensive_policy.gd`: distingue intruso pasivo de agresor confirmado y centraliza su distancia de escalada.
+- `defense_behavior.gd`: permite iniciar y conservar el ataque defensivo ante daño confirmado dentro del radio de liberación, sujeto a todos los límites anteriores.
+- `dinosaur_health.gd`: amplía la identificación a la distancia de defensa de especies grandes sin conceder visión.
+- `dynamic_targeting.gd`: reconsidera a un nuevo agresor visible y conserva presupuesto y origen del conflicto.
+- Suite `defensive_retaliation_test.gd` con UID; integración en los tres comprobadores existentes. Sin cambios en escenas, perfiles ni controles.
