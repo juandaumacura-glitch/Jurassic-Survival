@@ -26,6 +26,13 @@ func _run() -> void:
 	dino.rng.seed = 8
 	root.add_child(main)
 	await frames(10)
+	# La navegación se sincroniza en otro hilo: esperar una ruta real, no un número fijo de fotogramas.
+	var map := dino.get_world_3d().navigation_map
+	var waited := 0
+	while NavigationServer3D.map_get_path(map, dino.global_position, Vector3(-20, 0, -5), true).is_empty() and waited < 600:
+		await frames(1)
+		waited += 1
+	print("espera navegación: ", waited, " fotogramas")
 	var rig := dino.locomotion as DinosaurLocomotion
 	check(rig.feet[0].hurtboxes.size() == 2 and rig.feet[1].hurtboxes.size() == 2, "dos zonas animadas por pata")
 	dino.investigate(Vector3(-20, 0, -5))
