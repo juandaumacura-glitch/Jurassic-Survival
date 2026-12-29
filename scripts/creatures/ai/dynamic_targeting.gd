@@ -13,6 +13,7 @@ var ai_ignore_time := 0.0
 var ai_clock := 0.0
 var ai_recent_conflicts: Dictionary = {}
 var ai_recover_time := 0.0
+var ai_route_retry_time := 0.0
 var ai_search_elapsed := 0.0
 var ai_search_active := false
 var ai_intent: Utility.Intent = Utility.Intent.NONE
@@ -36,9 +37,12 @@ func _tick_dynamic(delta: float) -> void:
 		ai_defense_time = 0.0
 		ai_retaliation_radius = 0.0
 	ai_recover_time = maxf(0.0, ai_recover_time - delta)
+	ai_route_retry_time = maxf(0.0, ai_route_retry_time - delta)
 	if ai_search_active:
 		ai_search_elapsed += delta
-	if _ai_engaged():
+	# Un encuentro de caza incluye la atención inicial y la búsqueda.
+	# Cambiar de presa no concede un presupuesto nuevo.
+	if _ai_engaged() or ai_intent == Utility.Intent.HUNT:
 		ai_pursuit_time += delta
 	if ai_search_active and state not in [State.SEARCH, State.INVESTIGATE]:
 		ai_search_active = false
@@ -85,11 +89,15 @@ func _ai_clear_tracking() -> void:
 	_windup = -1.0
 	_reset_navigation()
 
+func _ai_pause_target(candidate: Node3D, duration: float) -> void:
+	if is_instance_valid(candidate):
+		ai_ignore_id = candidate.get_instance_id()
+		ai_ignore_time = duration
+		ai_recent_conflicts[ai_ignore_id] = maxf(float(ai_recent_conflicts.get(ai_ignore_id, 0.0)), ai_clock + duration)
+
 func _ai_abandon(reason: String, recover: bool = false) -> void:
 	if is_instance_valid(_target):
-		ai_ignore_id = _target.get_instance_id()
-		ai_ignore_time = 5.0 if _ai_is_defensive() else 12.0
-		ai_recent_conflicts[ai_ignore_id] = ai_clock + ai_ignore_time
+		_ai_pause_target(_target, 5.0 if _ai_is_defensive() else 12.0)
 	_ai_clear_tracking()
 	ai_reason = reason
 	if recover:
@@ -114,12 +122,16 @@ func _ai_prepare_flee() -> void:
 
 func _ai_track(candidate: Node3D, score: float, reason: String) -> void:
 	var next_intent := _ai_kind(candidate)
-	# No heredar visión, rumbo, comida ni presupuesto de otro individuo.
+	var continuing_hunt := ai_intent == Utility.Intent.HUNT and next_intent == Utility.Intent.HUNT
+	var previous_elapsed := ai_pursuit_time
+	var previous_origin := ai_hunt_origin
+	# No heredar visión, rumbo ni comida de otro individuo. La caza
+	# conserva su límite total y la memoria del daño es independiente.
 	var previous_attacker := ai_attacker
 	var retaliation := ai_defense_time
 	var retaliation_radius := ai_retaliation_radius
 	_ai_clear_tracking()
-	if is_instance_valid(previous_attacker) and previous_attacker == candidate and retaliation > 0.0:
+	if _valid(previous_attacker) and not DinosaurRelations.same_pack(self, previous_attacker) and retaliation > 0.0:
 		ai_attacker = previous_attacker
 		ai_defense_time = retaliation
 		ai_retaliation_radius = retaliation_radius
@@ -128,7 +140,8 @@ func _ai_track(candidate: Node3D, score: float, reason: String) -> void:
 	ai_intent = next_intent
 	ai_reason = reason
 	ai_commit_time = 2.0
-	ai_hunt_origin = global_position
+	ai_hunt_origin = previous_origin if continuing_hunt else global_position
+	ai_pursuit_time = previous_elapsed if continuing_hunt else 0.0
 	ai_seen = true
 	perception.last_seen = candidate.global_position
 	perception.time_unseen = 0.0
@@ -150,7 +163,7 @@ func _ai_kind(candidate: Node3D) -> Utility.Intent:
 	if candidate == _target:
 		if ai_intent == Utility.Intent.COMPETE and _ai_engaged() and _distance_to(ai_hunt_origin) <= data.defense_leash:
 			return Utility.Intent.COMPETE
-		if ai_intent == Utility.Intent.DEFEND and global_position.distance_to(candidate.global_position) <= Defense.conflict_range(self, candidate):
+		if ai_intent == Utility.Intent.DEFEND and Defense.can_defend(self, candidate) and global_position.distance_to(candidate.global_position) <= Defense.conflict_range(self, candidate):
 			return Utility.Intent.DEFEND
 		if ai_intent == Utility.Intent.HUNT and hunger >= data.hungry_at * 0.65 and Utility.hunt_eligible(self, candidate):
 			return Utility.Intent.HUNT
@@ -176,7 +189,7 @@ func _ai_score_candidate(candidate: Node3D, eye: Vector3) -> float:
 	var kind := _ai_kind(candidate)
 	if kind == Utility.Intent.NONE:
 		return -INF
-	if kind == Utility.Intent.HUNT and (state == State.EAT or ai_recover_time > 0.0):
+	if kind == Utility.Intent.HUNT and (state == State.EAT or ai_recover_time > 0.0 or health <= flee_health):
 		return -INF
 	# Una represalia confirmada y visible prevalece sobre presas o intrusos pasivos.
 	if kind == Utility.Intent.DEFEND and Defense.confirmed_aggressor(self, candidate):
@@ -187,9 +200,11 @@ func _ai_score_candidate(candidate: Node3D, eye: Vector3) -> float:
 func _ai_select() -> void:
 	if state == State.DEAD or state == State.FLEE or data.timid:
 		return
-	if _ai_engaged() and not _valid(_target):
+	if (_ai_engaged() or ai_intent != Utility.Intent.NONE) and not _valid(_target):
 		_ai_abandon("Objetivo perdido o muerto")
 		return
+	if not is_instance_valid(_target):
+		_target = null
 	if _valid(_target) and _ai_engaged():
 		if stamina <= data.retreat_stamina or health <= flee_health:
 			var retreat_point := perception.last_seen if ai_seen else global_position - global_basis.z
@@ -200,12 +215,8 @@ func _ai_select() -> void:
 			if ai_intent == Utility.Intent.HUNT and hunger < data.hungry_at * 0.65:
 				# Resolver tras actualizar percepción en este mismo paso.
 				return
-			if ai_pursuit_time >= data.pursuit_budget * lerpf(0.8, 1.2, ai_persistence) or _distance_to(ai_hunt_origin) > data.hunt_leash:
-				_ai_abandon("Límite de persecución", true)
-				return
-			if ai_seen and perception.time_unseen > data.lost_sight_grace:
-				ai_reason = "Perdió la visión: búsqueda"
-				call("_start_search", perception.last_seen)
+			# El presupuesto y la pérdida de visión se resuelven en la
+			# guardia/comportamiento tras actualizar la percepción.
 		# Defensa cerrada: la acción evalúa la visión fresca y su propio
 		# presupuesto antes de permitir una mordida. No cambia de víctima.
 		else:
@@ -269,7 +280,7 @@ func _ai_select() -> void:
 			best_score = score
 	if best == null:
 		ai_score = 0.0
-		if not _ai_engaged() and state not in [State.SEARCH, State.INVESTIGATE]:
+		if not _ai_engaged() and state not in [State.SEARCH, State.INVESTIGATE] and ai_intent == Utility.Intent.NONE:
 			_target = null
 			ai_seen = false
 			ai_intent = Utility.Intent.NONE
@@ -277,6 +288,8 @@ func _ai_select() -> void:
 		return
 	if best == _target:
 		var current_kind := _ai_kind(best)
+		if current_kind == Utility.Intent.HUNT and _ai_retreat_from_risk(best):
+			return
 		if current_kind != ai_intent:
 			_ai_track(best, best_score, "Reevalúa intención")
 		else:
@@ -285,55 +298,25 @@ func _ai_select() -> void:
 	var lost := current_score == -INF
 	var immediate_defense := _ai_kind(best) == Utility.Intent.DEFEND and _distance_to(best.global_position) <= Defense.escalation_range(self, best)
 	if not lost and not immediate_defense and (ai_commit_time > 0.0 or best_score < current_score + data.switch_margin):
+		if _ai_kind(_target) == Utility.Intent.HUNT and _ai_retreat_from_risk(_target):
+			return
 		ai_score = current_score
+		return
+	if _ai_kind(best) == Utility.Intent.HUNT and _ai_retreat_from_risk(best):
 		return
 	_ai_track(best, best_score, "Defiende espacio personal" if _ai_kind(best) == Utility.Intent.DEFEND else ("Nueva presa visible" if lost else "Cambia a objetivo de mayor valor"))
 
-## Guardia de transiciones: se evalúa con la percepción del paso físico actual.
-func _ai_guard() -> bool:
-	if not dynamic_ai:
+## Riesgo alto durante una caza: se evalúa solo en la cadencia de decisión
+## para el objetivo elegido y visible. La defensa conserva su política propia.
+func _ai_retreat_from_risk(candidate: Node3D) -> bool:
+	if not _valid(candidate) or not perception.can_see(self, get_eye_position(), candidate):
 		return false
-	if nav_failures >= 3:
-		if state == State.WANDER:
-			_reset_navigation()
-			_rest_time = 2.0
-			ai_reason = "Ruta bloqueada: cambia recorrido"
-		else:
-			_ai_abandon("Ruta bloqueada: abandona acción", state == State.FLEE)
-		return true
-	if _ai_engaged() and not _valid(_target):
-		_ai_abandon("Objetivo perdido o muerto")
-		return true
-	if _ai_engaged() and _valid(_target):
-		if DinosaurRelations.same_pack(self, _target):
-			_ai_abandon("Objetivo ahora es aliado")
-			return true
-		if perception.sees_target and not _can_approach_elevation(_target):
-			_ai_abandon("Objetivo fuera de altura navegable")
-			return true
-	if ai_intent == Utility.Intent.HUNT and _ai_engaged() and hunger < data.hungry_at * 0.65:
-		if perception.sees_target and Defense.intrudes(self, _target):
-			_ai_track(_target, Utility.score(self, _target, Utility.Intent.DEFEND), "Saciado: defensa personal")
-		else:
-			_ai_abandon("Saciado", true)
-		return true
-	if ai_intent == Utility.Intent.HUNT and _ai_engaged() and perception.sees_target and not Utility.hunt_eligible(self, _target):
-		if Defense.intrudes(self, _target):
-			_ai_track(_target, Utility.score(self, _target, Utility.Intent.DEFEND), "Defensa sin caza")
-		else:
-			_ai_abandon("Objetivo de caza fuera de alcance")
-		return true
-	if state == State.SEARCH and ai_intent == Utility.Intent.HUNT:
-		if not _valid(_target) or hunger < data.hungry_at * 0.65:
-			_ai_abandon("Búsqueda: presa inválida o saciedad")
-			return true
-		if DinosaurRelations.same_pack(self, _target):
-			_ai_abandon("Búsqueda: objetivo ahora es aliado")
-			return true
-	if state == State.INVESTIGATE and _state_time >= data.search_duration:
-		_ai_abandon("Investigación agotada")
-		return true
-	if state == State.SEARCH and ai_search_elapsed >= data.search_duration * lerpf(0.85, 1.15, ai_persistence):
-		_ai_abandon("Búsqueda agotada")
-		return true
-	return false
+	var assessment := DinosaurRiskAssessment.assess(self, candidate)
+	var threshold := lerpf(88.0, 70.0, caution)
+	if float(assessment.score) < threshold:
+		return false
+	var danger := candidate.global_position
+	_ai_pause_target(candidate, 12.0)
+	_ai_abandon("Riesgo alto de caza (%.0f): retirada" % float(assessment.score), true)
+	call("_flee_from_point", danger, false)
+	return true

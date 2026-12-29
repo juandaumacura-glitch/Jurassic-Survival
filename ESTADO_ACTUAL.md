@@ -1,6 +1,8 @@
 # Jurassic Survival — Estado actual
-**Fase 10.2.4.2 — Represalia en juego real + base de diagnóstico 10.2.5, con limpieza de mantenimiento.** No se ha iniciado la fase de decisiones por riesgo. Pendiente confirmación manual en Windows.
-- La evaluación de riesgo de solo lectura, los contadores de telemetría, el historial y las pruebas aportadas por el usuario permanecen intactos.
+**Fase 10.2.5 — Estabilidad, prioridades y transiciones de IA dinámica.** Pendiente confirmación manual en Windows.
+- Validación automatizada: 33/33 QA y 23/23 comprobaciones nuevas; 99 scripts válidos, 42 categorías de advertencias. Ver [auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5.md).
+- La evaluación de riesgo emplea observación visible y ahora puede motivar una retirada conservadora durante la decisión de caza. Conserva los pesos previos y no altera la política territorial ni de represalia.
+- La caza comparte un presupuesto desde la primera identificación hasta la búsqueda y el cambio de presa. Las referencias liberadas se invalidan antes de percepción; hay pausas para rutas bloqueadas y recuperación no interrumpida por ruidos ordinarios. Ver [notas de 10.2.5](docs/historial/fase_10/FASE_10_2_5_NOTAS.md).
 - Escenarios históricos trasladados a tests/fixtures/ y registros antiguos archivados en GitHub. Ver docs/validacion/README.md y tests/fixtures/README.md.
 - Corrige reconocimiento en daño real fuera de defensa pasiva, aproxima al agresor visible con límites y ofrece diagnóstico F3. Nueva suite de integración: 37 comprobaciones. Ver docs/historial/fase_10/FASE_10_2_4_2_NOTAS.md y docs/auditorias/AUDITORIA_FASE_10_2_4_2.md.
 - Corrige amenaza persistente tras daño de un agresor confirmado, con respuesta limitada por especie y sin cambiar el balance pasivo; 32 comprobaciones específicas nuevas. Ver docs/historial/fase_10/FASE_10_2_4_1_NOTAS.md y docs/auditorias/AUDITORIA_FASE_10_2_4_1.md.
@@ -17,4 +19,4 @@
 - Cobertura de acecho encapsulada en ecología, advertencias de variables corregidas y comprobaciones estrictas reproducibles.
 - Se conservan salud, hambre, sed, energía, alimentos curativos, vendaje, natación, brazo físico, equipo en mano/espalda, correcciones de cojera/colisiones y registros.
 - Documentación: docs/historial/fase_10/FASE_10_2_2_NOTAS.md y docs/auditorias/AUDITORIA_FASE_10_2_2.md.
-- Pendientes: confirmación gráfica y jugable en Windows/Intel UHD; afinar distancias y prioridad de amenazas; animación esquelética, planificación avanzada de manada, olfato ambiental y persistencia.
+- Pendientes: confirmación gráfica y jugable en Windows/Intel UHD; verificar manualmente las prioridades y distancias de amenazas; animación esquelética, planificación avanzada de manada, olfato ambiental y persistencia.

@@ -100,7 +100,7 @@ func _sample_actor(actor: Dinosaur, delta: float) -> void:
 
 func _diagnosis(actor: Dinosaur, target: Node3D, track: Dictionary) -> String:
 	var risk := DinosaurRiskAssessment.assess(actor, target)
-	var text := "\n\nRiesgo (solo diagnóstico): %.0f/100\nHeridas +%.0f | Rival +%.0f | Enemigos visibles: %d | Aliados visibles: %d | Comiendo: %s" % [
+	var text := "\n\nRiesgo de caza (umbral alto): %.0f/100\nHeridas +%.0f | Rival +%.0f | Enemigos visibles: %d | Aliados visibles: %d | Comiendo: %s" % [
 		risk["score"], risk["wounds"], risk["rival"], risk["enemies"], risk["allies"], "Sí" if risk["eating"] else "No"]
 	if track.is_empty():
 		return text

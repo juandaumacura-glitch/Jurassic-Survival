@@ -49,6 +49,12 @@ func _physics_process(delta: float) -> void:
 			if node is PlayerController and node.is_inside_tree() and not node.is_queued_for_deletion():
 				_player = node
 				break
+	# Las referencias tipadas a nodos liberados se normalizan antes de
+	# pasarlas a percepción o a módulos con contratos Node3D.
+	if not is_instance_valid(_target):
+		_target = null
+	if not is_instance_valid(_food):
+		_food = null
 	_state_time += delta
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_calm_time = maxf(_calm_time - delta, 0.0)

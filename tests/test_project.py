@@ -327,11 +327,11 @@ for path in ("scenes/fase10_ai_lab.tscn", "scripts/creatures/ai/dynamic_targetin
     check((ROOT / path).is_file(), f"Falta módulo 10.2: {path}")
 check("dynamic_ecosystem = true" in (ROOT / "scenes/fase10.tscn").read_text(encoding="utf-8"),
       "La escena principal debe activar la IA dinámica")
-for test in ("dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "retaliation_gameplay_test", "relations_ai_test"):
+for test in ("dynamic_ai_test", "dynamic_ecosystem_test", "dynamic_defense_test", "defensive_retaliation_test", "retaliation_gameplay_test", "relations_ai_test", "ai_transition_stability_test"):
     check((ROOT / f"tests/{test}.gd").is_file(), f"Falta suite 10.2: {test}")
     check(f'"{test}"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"), f"Falta ejecutar {test}")
 
-for module in ("entity_relations.gd", "defensive_policy.gd", "defense_behavior.gd"):
+for module in ("entity_relations.gd", "defensive_policy.gd", "defense_behavior.gd", "transition_guard.gd"):
     check((ROOT / "scripts" / "creatures" / "ai" / module).is_file(), f"Falta módulo IA {module}")
 check("var _cover_goal" in (ROOT / "scripts/creatures/dinosaur_ecology.gd").read_text(encoding="utf-8") and
       "var _cover_goal" not in (ROOT / "scripts/creatures/ai/dynamic_targeting.gd").read_text(encoding="utf-8"),
@@ -353,12 +353,14 @@ for rel in ("tests/core_stability_test.gd", "tests/core_stability_test.gd.uid", 
     check((ROOT / rel).is_file(), f"Falta regresión de núcleo o represalia: {rel}")
 check('"core_stability_test"' in (ROOT / "tests/run_all.ps1").read_text(encoding="utf-8"),
       "Falta ejecutar regresión de núcleo")
+for rel in ("tests/ai_transition_stability_test.gd.uid", "scripts/creatures/ai/transition_guard.gd.uid"):
+    check((ROOT / rel).is_file(), f"Falta UID de Fase 10.2.5: {rel}")
 if errors:
     print("FALLO:")
     for error in errors:
         print(" -", error)
     sys.exit(1)
 
-print("OK: pruebas estáticas de Fase 10.2.4.2 y fases anteriores superadas.")
+print("OK: pruebas estáticas de Fase 10.2.5 y fases anteriores superadas.")
 print("NOTA: ejecuta tests/run_all.ps1 con Godot 4.8 para validar isla, laboratorio, navegación, natación y combate en tiempo real.")
 

@@ -90,3 +90,16 @@
 | Medio | Aunque un atacante se confirmase, el límite de desplazamiento pasivo podía interrumpir la aproximación mucho antes del alcance físico. | Límite de desplazamiento derivado del radio de respuesta, topado por el perfil; permanece el límite de tiempo. |
 | Bajo | El motivo de THREATEN no distinguía espera de represalia de advertencia normal. | Diagnóstico explícito F3 y preparación corta únicamente para agresor confirmado. |
 | Limitación | No se garantiza una mordida si el actor se oculta, sale del límite, se agota la resistencia o hay heridas graves. | Mantener retirada, percepción y navegación; no otorgar visión ni ataque omnisciente. |
+
+
+## 10.2.5 — Estabilidad de transiciones
+| Nivel | Hallazgo | Corrección |
+|---|---|---|
+| Alto | Cambiar de presa renovaba tiempo y origen; buscar no consumía presupuesto y podía reiniciar el encuentro. | Un presupuesto de caza continuo, con límites evaluados también durante búsqueda y reconocimiento. |
+| Alto | Referencia a objetivo ya liberado causaba SCRIPT ERROR antes de comprobar su validez por parámetro Node3D tipado. | Aceptar Variant en frontera de validación, comprobar identidad y árbol; normalización antes de percepción. |
+| Medio | Cambiar de víctima borraba el agresor válido; una presa eliminada antes de activar ataque conservaba intención. | Memoria independiente limitada; guardia para intención activa, incluso en WANDER. |
+| Medio | Visión perdida en THREATEN de caza derivaba a INVESTIGATE y la selección podía anticipar pérdida con percepción anterior. | Buscar desde la última posición conocida después de actualizar percepción. |
+| Medio | Ruidos interrumpían recuperación obligatoria; descanso con curación nula podía durar indefinidamente. | Protección del reposo frente a ruido no identificado y salida finita sin curación instantánea. |
+| Medio | Carroña inaccesible se olvidaba sin pausa al fallar ruta; retorno al territorio o grupo podía reintentar inmediatamente. | Pausa de comida existente (8 s) y pausa de ruta (2 s), sin teletransportar. |
+| Bajo | Diagnóstico de riesgo contaba la intención interna de otros actores, no solo datos observables. | Solo candidatos visibles y perfiles de peligro; retirada de alto riesgo únicamente durante decisiones de caza. |
+| Limitación | Una alerta de bloqueo no demuestra fallo; la navegación procedural y el ajuste de riesgo necesitan pruebas visuales. | Conservar límites, telemetría y QA; validar en Windows antes de ajustar balance. |

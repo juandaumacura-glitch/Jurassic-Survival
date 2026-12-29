@@ -1,0 +1,24 @@
+OK    Cambiar de presa mantiene intención de caza
+OK    Cambiar de presa no reinicia presupuesto ni origen
+OK    La búsqueda forma parte del presupuesto de caza
+OK    Agotar presupuesto en búsqueda termina la caza
+OK    Cambiar de presa no borra un agresor aún confirmado
+OK    Objetivo perdido cancela ataque y preparación
+OK    Presa retirada antes de iniciar ataque limpia referencia e intención
+OK    Ruido ordinario no interrumpe recuperación obligatoria
+OK    Ruido fuerte no interrumpe recuperación obligatoria
+OK    Reposo sin curación no deja al actor inmóvil ni cura instantáneamente
+OK    Ruta de carroña bloqueada abandona alimentación
+OK    Carroña inaccesible recibe pausa antes de reintentarse
+OK    Amenaza de caza sin visión pasa a búsqueda, no investigación suelta
+OK    Visión recuperada en el paso real evita búsqueda obsoleta
+OK    Ruta bloqueada al explorar activa pausa antes de reintento
+OK    La pausa no inicia inmediatamente otra ruta
+OK    Pausa de ruta termina sin quedar bloqueada
+OK    Una presa visible y un cazador sano no disparan retirada por riesgo
+OK    No se retira por un blanco de riesgo detrás de una pared
+OK    Riesgo alto visible retira al cazador y limpia objetivo
+OK    Retirada por riesgo conserva motivo y pausa
+OK    Aviso de manada no borra búsqueda activa
+OK    Objetivo ya liberado no produce referencia inválida
+Estabilidad de transiciones: 23 comprobaciones; fallos: 0

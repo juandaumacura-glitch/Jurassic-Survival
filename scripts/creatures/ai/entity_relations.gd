@@ -98,7 +98,7 @@ static func relation(observer: DinosaurCore, candidate: Node3D) -> Relation:
 		return Relation.TERRITORIAL
 	return Relation.PREY if can_hunt(observer, candidate) else Relation.HERBIVORE
 
-static func describe(observer: DinosaurCore, candidate: Node3D) -> String:
-	if not is_instance_valid(candidate):
+static func describe(observer: DinosaurCore, candidate: Variant) -> String:
+	if not is_instance_valid(candidate) or not candidate is Node3D:
 		return "Sin objetivo"
 	return "%s / %s" % [Identity.keys()[identity(candidate)], Relation.keys()[relation(observer, candidate)]]

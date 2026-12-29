@@ -23,3 +23,5 @@ Total: **191 registros históricos archivados**. Se mantienen los 4 registros de
 - Las nuevas pruebas generan resultados en `test_reports/` (ignorado por Git).
 
 - [Limpieza previa a 10.2.5: QA 32/32](limpieza_10_2_5/qa_resumen.json) y [validación estricta](limpieza_10_2_5/strict_resumen.txt).
+
+- [Fase 10.2.5 — QA 33/33](validacion_fase10_2_5/qa_resumen.json), [estricta](validacion_fase10_2_5/strict_resumen.txt) y [transiciones 23/23](validacion_fase10_2_5/transiciones_resumen.txt).

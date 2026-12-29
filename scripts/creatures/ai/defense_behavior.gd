@@ -8,6 +8,14 @@ func _think_defense(delta: float) -> bool:
 	if not _valid(_target):
 		_ai_abandon("Defensa: intruso ausente")
 		return true
+	# Tras expirar la represalia, la identidad y el perfil deben seguir
+	# permitiendo defenderse; un cambio de relación no justifica morder.
+	if ai_intent == Utility.Intent.DEFEND and not Defense.confirmed_aggressor(self, _target) and not Defense.can_defend(self, _target):
+		_ai_abandon("Defensa: relación ya no justifica conflicto")
+		return true
+	if ai_intent == Utility.Intent.COMPETE and not DinosaurRelations.is_predator(_target):
+		_ai_abandon("Disputa: objetivo ya no es rival")
+		return true
 	if ai_pursuit_time >= data.defense_budget or _distance_to(ai_hunt_origin) >= Defense.conflict_leash(self, _target):
 		_ai_abandon("Defensa: límite del conflicto")
 		return true

@@ -88,10 +88,20 @@
 - Nueva suite `retaliation_gameplay_test.gd` y UID; integrada en los runners y validación estática. Opera sobre escenas y recursos originales del juego. No se modifica el equipo, el balance de las especies ni los ajustes del proyecto.
 - Se preserva sin cambios el commit del usuario cf12158fd9c0356470a5dd1ed462082752f7f636 (espera de navegación en injury_test.gd).
 
-## Mantenimiento previo a 10.2.5.1
+## Mantenimiento previo a 10.2.5
 - Se elimina una escena duplicada (fase8.tscn) y el prototipo de interacción no referenciado con su UID; las pruebas utilizan los escenarios preservados.
 - Cinco escenas de regresión, tres scripts exclusivos con sus UID y el perfil de herbívoro de pruebas se trasladan a tests/fixtures/; las referencias y comprobaciones estáticas se ajustan sin cambiar sus expectativas.
 - Se retiran 191 registros antiguos de main, disponibles en el respaldo backup/pre-limpieza-10.2.5. Se mantienen cuatro logs recientes y todos los resúmenes; se organizan notas, guías y auditorías.
 - No se modifican project.godot, escenas actuales, perfiles oficiales, lógica de IA, físicas, recursos de juego ni la imagen del mapa.
 
 - Validación posterior a la limpieza: Godot 4.8, 32/32 comprobaciones QA y 97 scripts válidos, 42 categorías de advertencia comprobadas. [Auditoría](docs/auditorias/AUDITORIA_LIMPIEZA_10_2_5.md).
+
+## 10.2.5 — Prioridad y estabilidad de la IA
+- ai/dynamic_targeting.gd: presupuesto y origen compartidos entre presas, búsqueda incluida, memoria de daño independiente, puntuación y retirada conservadora en la cadencia de decisión.
+- ai/transition_guard.gd y UID: separa guardias de validez, saciedad, presupuesto, ausencia de progreso y expiración de investigación/búsqueda, sin ampliar el límite de tamaño de los módulos.
+- dinosaur_ai.gd, dinosaur_targeting.gd: espera de percepción, transición de pérdida visual a búsqueda, recuperación protegida, descanso finito (20 s si recuperó resistencia, sin curar de golpe), avisos de manada no sustituyen seguimiento activo.
+- dinosaur_core.gd, dinosaur.gd, ai/entity_relations.gd: seguridad frente a referencias liberadas y tipos reales, antes de consultar percepción, manada o diagnóstico.
+- ai/defense_behavior.gd: valida relación tras expiración de represalia; preserva umbrales y daño.
+- ai/risk_assessment.gd y development/dev_telemetry.gd: riesgo visible; solo al considerar una presa, umbral 70–88 según cautela; conserva pesos y actualiza etiqueta.
+- tests/ai_transition_stability_test.gd y UID, runners QA y PowerShell, validación estática. Se mantienen escenas, perfiles, proyecto, recursos, controles, físicas y regresiones anteriores.
+- Validación final Godot 4.8: 33/33 QA, 23/23 transiciones, 99 scripts válidos y 42 categorías de advertencias comprobadas. [Auditoría](docs/auditorias/AUDITORIA_FASE_10_2_5.md).

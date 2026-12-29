@@ -12,6 +12,9 @@ func _think(delta: float) -> void:
 			and (_calm_time <= 0.0 or _distance_to(_target.global_position) < 4.0)
 	if dynamic_ai and ((ai_recover_time > 0.0 and not _ai_is_defensive()) or ai_intent == Utility.Intent.NONE):
 		alerted = false
+	if dynamic_ai and ai_intent == Utility.Intent.HUNT and state in [State.WANDER, State.THREATEN] and not perception.sees_target and ai_seen and perception.time_unseen > data.lost_sight_grace:
+		_start_search(perception.last_seen)
+		return
 	if data.timid and state != State.FLEE:
 		var threat := _nearby_threat()
 		if threat != null:
@@ -23,12 +26,23 @@ func _think(delta: float) -> void:
 			if alerted:
 				_engage()
 				return
+			# No iniciar otra tarea mientras se reconoce a una presa visible.
+			if dynamic_ai and ai_intent == Utility.Intent.HUNT and _valid(_target):
+				_has_destination = false
+				if perception.sees_target:
+					_face(_target.global_position, delta)
+				elif ai_seen:
+					_face(perception.last_seen, delta)
+				return
+			if dynamic_ai and ai_route_retry_time > 0.0:
+				return
 			if _follow_pack_if_separated():
 				return
 			if _calm_time <= 0.0:
 				if _try_eat() or _try_smell():
 					return
-				if (health < max_health or leg_injury.length_squared() > 0.001) and _state_time > 8.0 and weapon_alert_time <= 0.0:
+				var needs_healing := health < max_health and (not dynamic_ai or data.heal_rate > 0.0)
+				if (needs_healing or leg_injury.length_squared() > 0.001) and _state_time > 8.0 and weapon_alert_time <= 0.0:
 					_change(State.REST)
 					return
 			if dynamic_ai and data.territorial and _distance_to(territory_center) > data.territory_radius:
@@ -61,8 +75,9 @@ func _think(delta: float) -> void:
 			if _state_time >= (0.6 if close else 1.5):
 				if perception.sees_target:
 					_change(State.ATTACK)
-				else:
+				elif not dynamic_ai:
 					investigate(perception.last_seen)
+				# En caza dinámica espera el margen visual y pasa a SEARCH.
 		State.ATTACK:
 			_think_attack(delta)
 		State.STALK:
@@ -86,9 +101,15 @@ func _think(delta: float) -> void:
 			health = minf(health + data.heal_rate * delta, max_health)
 			leg_injury.x = move_toward(leg_injury.x, 0.0, delta * 0.025)
 			leg_injury.y = move_toward(leg_injury.y, 0.0, delta * 0.025)
-			if health >= max_health and leg_injury.length_squared() < 0.001 \
-					and (not dynamic_ai or (stamina >= 65.0 and ai_recover_time <= 0.0)):
-				leg_injury = Vector2.ZERO
+			var healed := health >= max_health and leg_injury.length_squared() < 0.001
+			var recovered := not dynamic_ai or (stamina >= 65.0 and ai_recover_time <= 0.0)
+			# El descanso antiguo exigía 100% de salud, incluso con curación
+			# desactivada. La pausa dinámica es finita; mantiene las lesiones.
+			if recovered and (healed or (dynamic_ai and _state_time >= 20.0)):
+				if healed:
+					leg_injury = Vector2.ZERO
+				if dynamic_ai and not healed:
+					_calm_time = maxf(_calm_time, 4.0)
 				_change(State.WANDER)
 		State.FLEE:
 			if not _has_destination:

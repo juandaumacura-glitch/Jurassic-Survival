@@ -1,4 +1,4 @@
-extends "res://scripts/creatures/ai/dynamic_targeting.gd"
+extends "res://scripts/creatures/ai/transition_guard.gd"
 
 ## Selección de objetivos, territorio, cohesión de manada y respuesta a estímulos.
 
@@ -103,7 +103,7 @@ func _pack_alert_impl(target: Node3D, point: Vector3) -> void:
 			return
 		if ai_cooperation < 0.3 or _ai_kind(target) != Utility.Intent.HUNT or ai_search_active or _calm_time > 0.0:
 			return
-		if _ai_engaged() or perception.sees_target:
+		if _ai_engaged() or perception.sees_target or ai_intent != Utility.Intent.NONE:
 			return
 		# Solo comunica las coordenadas observadas por el compañero.
 		_target = null
@@ -127,6 +127,8 @@ func _hear_noise_impl(point: Vector3, radius: float) -> void:
 			return
 		if radius >= 30.0:
 			_flee_from_point(point, false)
+		return
+	if dynamic_ai and state == State.REST and ai_recover_time > 0.0:
 		return
 	if state in [State.WANDER, State.REST] and _calm_time <= 0.0:
 		if not dynamic_ai or ai_curiosity >= 0.35 or radius >= 25.0:
@@ -154,7 +156,7 @@ func _hear_weapon_noise_impl(point: Vector3, radius: float) -> void:
 		if data.timid:
 			if radius >= 25.0:
 				_flee_from_point(point, false)
-		elif state in [State.WANDER, State.REST] and _calm_time <= 0.0:
+		elif state in [State.WANDER, State.REST] and _calm_time <= 0.0 and (not dynamic_ai or ai_recover_time <= 0.0):
 			# Los defensores territoriales investigan el estruendo, pero solo
 			# atacan cuando identifican un carnívoro dentro de su zona.
 			investigate(point)
@@ -162,6 +164,8 @@ func _hear_weapon_noise_impl(point: Vector3, radius: float) -> void:
 	if not data.eats_meat:
 		return
 	weapon_alert_time = maxf(weapon_alert_time, 10.0)
+	if dynamic_ai and state == State.REST and ai_recover_time > 0.0:
+		return
 	if dynamic_ai and _calm_time > 0.0 and state in [State.WANDER, State.REST]:
 		return
 	last_weapon_noise = point

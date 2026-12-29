@@ -2,7 +2,7 @@
 
 Prototipo original de supervivencia y exploración en primera persona en Isla Bruma. Godot **4.8 Stable**, GDScript, Windows 10/11, renderizador Forward+ (Vulkan).
 
-**Estado:** Fase 10.2.4.2 y base de diagnóstico de riesgo de 10.2.5, más limpieza de mantenimiento. La evaluación de riesgo es informativa; aún no controla decisiones. No se han añadido mecánicas ni dependencias durante la reorganización.
+**Estado:** Fase 10.2.5 — estabilidad y prioridades de IA dinámica. Guardias contra bloqueos, presupuesto de caza compartido, memoria válida y retirada por riesgo alto visible. Sin dependencias nuevas ni cambios de perfiles oficiales.
 
 ## Ejecutar
 
@@ -43,7 +43,7 @@ F4, F7 y F8 son controles de demostración existentes, no habilidades del jugado
 - Brazo e interacción física, equipo en mano/espalda, salud, heridas, sangrado, agua, pan, atún y vendajes.
 - Isla procedural, natación, navegación, vegetación y mapa. [Mapa de referencia](docs/Mapa_Isla_Bruma.png).
 - Nueve perfiles de especie, visión, memoria limitada, hambre, relaciones ecológicas, persecución y defensa diferenciadas.
-- Diagnóstico de riesgo, transiciones, fallos de ruta, telemetría y rendimiento en modo desarrollo.
+- Diagnóstico de riesgo, retirada conservadora en caza, transiciones, fallos de ruta, telemetría y rendimiento en modo desarrollo.
 - Código modular y recursos propios de prototipo. Consulta [arquitectura](docs/arquitectura/ARQUITECTURA_MODULAR.md) (diseño de referencia de fases anteriores) y [estado actual](ESTADO_ACTUAL.md).
 
 ## Validación y diagnóstico
@@ -63,7 +63,8 @@ Alternativa Windows: `powershell -ExecutionPolicy Bypass -File tests/run_all.ps1
 
 - [Estado actual](ESTADO_ACTUAL.md), [hoja de ruta](HOJA_DE_RUTA.md), [cambios](REGISTRO_DE_CAMBIOS.md) y [bugs](REGISTRO_DE_BUGS.md).
 - [Guía del banco de desarrollo](docs/historial/fase_10/FASE_10_2_3_NOTAS.md) y [notas de IA y relaciones](docs/historial/fase_10/FASE_10_2_2_NOTAS.md).
+- [Estabilidad y prioridades 10.2.5](docs/historial/fase_10/FASE_10_2_5_NOTAS.md) y [auditoría técnica](docs/auditorias/AUDITORIA_FASE_10_2_5.md).
 - [Última corrección de represalias](docs/historial/fase_10/FASE_10_2_4_2_NOTAS.md) y [auditorías](docs/auditorias/).
 - [Historial de fases y README anterior](docs/historial/).
 
-Las pruebas headless no sustituyen la revisión gráfica, el rendimiento en Intel UHD, el audio audible ni la prueba manual con Vulkan en Windows. La fase de prioridades y transiciones de IA queda pendiente.
+Las pruebas headless no sustituyen la revisión gráfica, el rendimiento en Intel UHD, el audio audible ni la prueba manual con Vulkan en Windows. La validación manual de la fase de estabilidad queda pendiente.

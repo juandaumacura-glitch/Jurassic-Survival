@@ -90,9 +90,11 @@ var _target: Node3D
 
 # --- API base y utilidades compartidas --------------------------------------
 
-func _valid(target: Node3D) -> bool:
-	return is_instance_valid(target) and target.is_inside_tree() and not target.is_queued_for_deletion() \
-		and (target is PlayerController or (target is DinosaurCore and target.data != null)) and target.is_targetable()
+## Variant deliberado: una referencia ya liberada no satisface un parámetro
+## Node3D tipado y Godot fallaría antes de is_instance_valid.
+func _valid(target: Variant) -> bool:
+	return is_instance_valid(target) and (target is PlayerController or (target is DinosaurCore and target.data != null)) \
+		and target.is_inside_tree() and not target.is_queued_for_deletion() and target.is_targetable()
 
 func shares_pack_with(other: DinosaurCore) -> bool:
 	return is_instance_valid(other) and data != null and other.data != null \
@@ -198,5 +200,5 @@ func injury_speed_factor() -> float:
 	return clampf(1.0 - worst * 0.46 - both * 0.20, 0.34, 1.0)
 
 func _pack_is_separated(limit: float) -> bool:
-	return advanced_ecology and shares_pack_with(pack_leader) and _valid(pack_leader) \
+	return advanced_ecology and _valid(pack_leader) and shares_pack_with(pack_leader) \
 			and pack_leader != self and _distance_to(pack_leader.global_position) > limit

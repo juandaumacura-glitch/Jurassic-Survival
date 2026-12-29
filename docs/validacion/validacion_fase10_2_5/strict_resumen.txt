@@ -1,0 +1,1 @@
+Importación: True; validación: True; categorías: 42
