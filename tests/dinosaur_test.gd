@@ -12,6 +12,10 @@ var _frame := 0
 
 
 func _initialize() -> void:
+	# Solo en la prueba: sincronizar la navegación en el hilo principal para que
+	# el resultado no dependa de la carga de la CPU al recargar la escena.
+	NavigationServer3D.map_set_use_async_iterations(root.world_3d.navigation_map, false)
+	ProjectSettings.set_setting("navigation/world/region_use_async_iterations", false)
 	call_deferred("_run")
 
 
